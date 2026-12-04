@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FundWise AI — Funding Opportunity",
+  "description": "Schema for a hand-verified Indian government funding opportunity entry.",
+  "type": "object",
+  "required": [
+    "_id",
+    "type",
+    "title",
+    "organization",
+    "ministry",
+    "funding_type",
+    "eligible_domains",
+    "eligible_stages",
+    "eligible_locations",
+    "eligibility_criteria",
+    "mandatory_conditions",
+    "required_documents",
+    "is_rolling",
+    "application_url",
+    "official_source_url",
+    "last_verified",
+    "verified_by",
+    "is_active"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "pattern": "^opp_[a-z0-9-]+$",
+      "description": "Unique ID in format opp_scheme-name-slug"
+    },
+    "type": {
+      "type": "string",
+      "const": "funding_opportunity"
+    },
+    "title": { "type": "string", "minLength": 5 },
+    "organization": { "type": "string" },
+    "ministry": { "type": "string" },
+    "funding_amount_min_inr": { "type": ["integer", "null"], "minimum": 0 },
+    "funding_amount_max_inr": { "type": ["integer", "null"], "minimum": 0 },
+    "funding_type": {
+      "type": "string",
+      "enum": ["grant", "equity", "loan", "prize", "incubation"]
+    },
+    "eligible_domains": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Use domain enum values or ['all'] for all domains"
+    },
+    "eligible_stages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Use stage enum values or ['all'] for all stages"
+    },
+    "eligible_locations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Use state names or ['all_india']"
+    },
+    "eligibility_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mandatory_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Failing any of these immediately sets status to not_eligible"
+    },
+    "required_documents": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deadline": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "ISO 8601 date YYYY-MM-DD, or null if rolling"
+    },
+    "is_rolling": { "type": "boolean" },
+    "application_url": { "type": "string", "format": "uri" },
+    "official_source_url": { "type": "string", "format": "uri" },
+    "last_verified": {
+      "type": "string",
+      "format": "date",
+      "description": "Date you personally verified this entry from the official website"
+    },
+    "verified_by": { "type": "string" },
+    "is_active": { "type": "boolean" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

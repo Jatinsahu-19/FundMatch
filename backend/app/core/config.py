@@ -1,0 +1,84 @@
+"""
+FundWise AI — Application Configuration
+Reads all settings from environment variables using Pydantic BaseSettings.
+Phase 1: Config class defined. Values come from .env file.
+"""
+from pydantic_settings import BaseSettings
+from pydantic import Field
+
+
+class Settings(BaseSettings):
+    # ── IBM watsonx.ai ────────────────────────────────────────────
+    ibm_watsonx_api_key: str = Field(default="", alias="IBM_WATSONX_API_KEY")
+    ibm_watsonx_project_id: str = Field(default="", alias="IBM_WATSONX_PROJECT_ID")
+    ibm_watsonx_url: str = Field(default="https://eu-gb.ml.cloud.ibm.com", alias="IBM_WATSONX_URL")
+    ibm_granite_model_id: str = Field(default="ibm/granite-13b-instruct-v2", alias="IBM_GRANITE_MODEL_ID")
+
+    # ── IBM Cloudant ──────────────────────────────────────────────
+    cloudant_url: str = Field(default="", alias="CLOUDANT_URL")
+    cloudant_api_key: str = Field(default="", alias="CLOUDANT_API_KEY")
+    cloudant_db_prefix: str = Field(default="fundwise", alias="CLOUDANT_DB_PREFIX")
+
+    # ── IBM Cloud Object Storage ──────────────────────────────────
+    cos_api_key: str = Field(default="", alias="COS_API_KEY")
+    cos_instance_crn: str = Field(default="", alias="COS_INSTANCE_CRN")
+    cos_bucket_name: str = Field(default="fundwise-documents", alias="COS_BUCKET_NAME")
+    cos_endpoint: str = Field(
+        default="https://s3.eu-gb.cloud-object-storage.appdomain.cloud",
+        alias="COS_ENDPOINT"
+    )
+
+    # ── Application Security ──────────────────────────────────────
+    jwt_secret_key: str = Field(default="", alias="JWT_SECRET_KEY")
+    jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+    jwt_expiry_minutes: int = Field(default=60, alias="JWT_EXPIRY_MINUTES")
+
+    # ── Application Settings ──────────────────────────────────────
+    app_env: str = Field(default="development", alias="APP_ENV")
+    app_host: str = Field(default="0.0.0.0", alias="APP_HOST")
+    app_port: int = Field(default=8000, alias="APP_PORT")
+    cors_origins: str = Field(default="http://localhost:5173", alias="CORS_ORIGINS")
+
+    # ── ChromaDB ──────────────────────────────────────────────────
+    chroma_persist_directory: str = Field(default="./chroma_db", alias="CHROMA_PERSIST_DIRECTORY")
+
+    # ── Logging ───────────────────────────────────────────────────
+    log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        """Parse comma-separated CORS origins into a list."""
+        return [origin.strip() for origin in self.cors_origins.split(",")]
+
+    @property
+    def cloudant_db_users(self) -> str:
+        return f"{self.cloudant_db_prefix}_users"
+
+    @property
+    def cloudant_db_startups(self) -> str:
+        return f"{self.cloudant_db_prefix}_startup_profiles"
+
+    @property
+    def cloudant_db_opportunities(self) -> str:
+        return f"{self.cloudant_db_prefix}_funding_opportunities"
+
+    @property
+    def cloudant_db_saved(self) -> str:
+        return f"{self.cloudant_db_prefix}_saved_opportunities"
+
+    @property
+    def cloudant_db_applications(self) -> str:
+        return f"{self.cloudant_db_prefix}_applications"
+
+    @property
+    def cloudant_db_matching(self) -> str:
+        return f"{self.cloudant_db_prefix}_matching_results"
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        populate_by_name = True
+
+
+# Single shared instance — import this everywhere
+settings = Settings()

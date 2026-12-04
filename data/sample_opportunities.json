@@ -1,0 +1,74 @@
+[
+  {
+    "_comment": "TEMPLATE ENTRY — Replace with real verified data before Phase 4.",
+    "_comment2": "Visit the official_source_url, verify all fields, update last_verified and verified_by.",
+    "_id": "opp_startup-india-seed-fund",
+    "type": "funding_opportunity",
+    "title": "Startup India Seed Fund Scheme (SISFS)",
+    "organization": "Startup India",
+    "ministry": "Department for Promotion of Industry and Internal Trade (DPIIT)",
+    "funding_amount_min_inr": 2000000,
+    "funding_amount_max_inr": 5000000,
+    "funding_type": "grant",
+    "eligible_domains": ["all"],
+    "eligible_stages": ["idea", "validation", "early_stage"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "Startup must be recognized by DPIIT",
+      "Startup should not have received more than Rs 10 lakh of monetary support under any other Central or State Government scheme",
+      "Startup must not have been incorporated more than 2 years ago at the time of application",
+      "The promoter/founder holding majority stake must not be a promoter/owner of another company receiving benefits under this scheme"
+    ],
+    "mandatory_conditions": [
+      "Must be DPIIT recognized — without this, application cannot proceed"
+    ],
+    "required_documents": [
+      "DPIIT recognition certificate",
+      "Business plan or pitch deck",
+      "Team details and CVs",
+      "Financial projections",
+      "Product/service demo or prototype details"
+    ],
+    "deadline": null,
+    "is_rolling": true,
+    "application_url": "https://seedfund.startupindia.gov.in",
+    "official_source_url": "https://seedfund.startupindia.gov.in",
+    "last_verified": "YYYY-MM-DD",
+    "verified_by": "REPLACE_WITH_YOUR_NAME",
+    "is_active": true,
+    "tags": ["seed funding", "dpiit", "early stage", "all domains", "all india"],
+    "created_at": "2026-12-04T00:00:00Z"
+  },
+  {
+    "_comment": "TEMPLATE ENTRY 2 — Verify from https://aim.gov.in before using.",
+    "_id": "opp_aim-atal-incubation-centre",
+    "type": "funding_opportunity",
+    "title": "Atal Innovation Mission — Atal Incubation Centres (AIC)",
+    "organization": "Atal Innovation Mission (AIM)",
+    "ministry": "NITI Aayog",
+    "funding_amount_min_inr": null,
+    "funding_amount_max_inr": 100000000,
+    "funding_type": "incubation",
+    "eligible_domains": ["all"],
+    "eligible_stages": ["idea", "validation", "early_stage"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "PLACEHOLDER — verify eligibility from https://aim.gov.in"
+    ],
+    "mandatory_conditions": [
+      "PLACEHOLDER — verify mandatory conditions from https://aim.gov.in"
+    ],
+    "required_documents": [
+      "PLACEHOLDER — verify required documents from https://aim.gov.in"
+    ],
+    "deadline": null,
+    "is_rolling": false,
+    "application_url": "https://aim.gov.in",
+    "official_source_url": "https://aim.gov.in",
+    "last_verified": "YYYY-MM-DD",
+    "verified_by": "REPLACE_WITH_YOUR_NAME",
+    "is_active": false,
+    "tags": ["incubation", "aim", "niti aayog", "all domains"],
+    "created_at": "2026-12-04T00:00:00Z"
+  }
+]
