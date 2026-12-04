@@ -1,0 +1,11 @@
+// FundWise AI — React entry point
+// Phase 7 will add the full component tree here
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)

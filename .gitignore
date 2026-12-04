@@ -1,0 +1,56 @@
+# -- Environment & Secrets -----------------------------------------------------
+.env
+.env.local
+.env.*.local
+
+# -- Python --------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+*.egg
+*.egg-info/
+dist/
+build/
+*.so
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# -- ChromaDB local vector store -----------------------------------------------
+chroma_db/
+chroma_data/
+
+# -- Node / Frontend -----------------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+*.local
+
+# -- IDE and OS ----------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -- Logs ----------------------------------------------------------------------
+*.log
+logs/
+
+# -- Uploaded documents (never commit user files) ------------------------------
+backend/uploads/
