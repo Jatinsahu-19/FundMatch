@@ -3,7 +3,6 @@ services:
   - type: web
     name: fundwise-backend
     env: python
-    plan: free
     region: oregon
     buildCommand: "pip install -r requirements.txt"
     startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
@@ -37,7 +36,6 @@ services:
   - type: web
     name: fundwise-frontend
     env: static
-    plan: free
     rootDir: frontend
     buildCommand: "npm install && npm run build"
     envVars:
