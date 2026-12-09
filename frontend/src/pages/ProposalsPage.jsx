@@ -17,12 +17,18 @@ export default function ProposalsPage() {
   const [generating, setGenerating] = useState(false)
   const [genError, setGenError] = useState('')
   const [genSuccess, setGenSuccess] = useState('')
+  const [startupId, setStartupId] = useState(null)
 
   useEffect(() => {
-    api.listProposals()
-      .then(r => setProposals(r.proposals || []))
-      .catch(() => {})
-      .finally(() => setLoadingProposals(false))
+    // Fetch startup profile ID and proposals list in parallel
+    Promise.all([
+      api.getProfile().catch(() => null),
+      api.listProposals().catch(() => ({ proposals: [] })),
+    ]).then(([profile, list]) => {
+      if (profile?._id) setStartupId(profile._id)
+      else if (profile?.id) setStartupId(profile.id)
+      setProposals(list.proposals || [])
+    }).finally(() => setLoadingProposals(false))
   }, [])
 
   const handleAsk = async (e) => {
@@ -44,12 +50,17 @@ export default function ProposalsPage() {
   const handleGenerate = async (e) => {
     e.preventDefault()
     if (!genOpportunityId.trim()) return
+    if (!startupId) {
+      setGenError('No startup profile found. Please complete your profile first.')
+      return
+    }
     setGenerating(true)
     setGenError('')
     setGenSuccess('')
     try {
-      const r = await api.generateProposal(null, genOpportunityId.trim())
-      setGenSuccess(`Proposal created! ID: ${r.application_id}`)
+      const r = await api.generateProposal(startupId, genOpportunityId.trim())
+      const newId = r._id || r.application_id
+      setGenSuccess(`Proposal created! ID: ${newId}`)
       // Refresh proposals list
       const list = await api.listProposals()
       setProposals(list.proposals || [])

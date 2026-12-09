@@ -22,7 +22,8 @@ export default function ProposalDetailPage() {
     api.getProposal(id)
       .then(r => {
         setProposal(r)
-        setEditContent(r.sections || {})
+        // backend stores content in proposal_content; sections is an alias
+        setEditContent(r.sections || r.proposal_content || {})
       })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false))
@@ -136,14 +137,14 @@ export default function ProposalDetailPage() {
         )}
 
         {/* Sections */}
-        {Object.keys(sections).length === 0 ? (
+        {Object.keys(editContent).length === 0 ? (
           <div className="empty-state card">
             <h3>No sections found</h3>
             <p>This proposal may not have been generated successfully. Try generating a new one.</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {Object.entries(sections).map(([key, content]) => (
+            {Object.entries(editContent).map(([key, content]) => (
               <div key={key} className="card">
                 <h3 style={{ marginBottom: '0.75rem', color: 'var(--accent)' }}>
                   {sectionLabels[key] || key.replace(/_/g, ' ')}

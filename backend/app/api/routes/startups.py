@@ -64,13 +64,13 @@ def create_profile(
 
     logger.info(f"Startup profile created: {profile_id} for user: {user_id}")
 
-    return StartupProfileResponse(
-        **{k: v for k, v in created.items() if k not in ("_rev", "type", "password_hash")},
-        id=created["_id"],
-        user_id=created["user_id"],
-        created_at=created["created_at"],
-        updated_at=created["updated_at"],
-    )
+    # Build a clean dict: rename _id → id, exclude Cloudant internals
+    response_data = {
+        k: v for k, v in created.items()
+        if k not in ("_rev", "type", "password_hash", "_id")
+    }
+    response_data["id"] = created["_id"]
+    return StartupProfileResponse(**response_data)
 
 
 @router.get("/profile", response_model=StartupProfileResponse)
@@ -90,13 +90,12 @@ def get_profile(current_user: dict = Depends(get_current_user)):
         )
 
     profile = profiles[0]
-    return StartupProfileResponse(
-        **{k: v for k, v in profile.items() if k not in ("_rev", "type")},
-        id=profile["_id"],
-        user_id=profile["user_id"],
-        created_at=profile["created_at"],
-        updated_at=profile["updated_at"],
-    )
+    response_data = {
+        k: v for k, v in profile.items()
+        if k not in ("_rev", "type", "_id")
+    }
+    response_data["id"] = profile["_id"]
+    return StartupProfileResponse(**response_data)
 
 
 @router.put("/profile", response_model=StartupProfileResponse)
@@ -138,10 +137,9 @@ def update_profile(
         settings.cloudant_db_startups, existing["_id"], updated_doc
     )
 
-    return StartupProfileResponse(
-        **{k: v for k, v in updated.items() if k not in ("_rev", "type")},
-        id=updated["_id"],
-        user_id=updated["user_id"],
-        created_at=updated["created_at"],
-        updated_at=updated["updated_at"],
-    )
+    response_data = {
+        k: v for k, v in updated.items()
+        if k not in ("_rev", "type", "_id")
+    }
+    response_data["id"] = updated["_id"]
+    return StartupProfileResponse(**response_data)
