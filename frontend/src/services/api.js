@@ -1,7 +1,12 @@
 // FundWise AI — API service layer
 // All calls go through this file so the base URL is in one place.
+//
+// In development, Vite proxies /api → http://localhost:8000 (see vite.config.js),
+// so BASE defaults to '/api/v1'. In production, set VITE_API_BASE_URL to the
+// Code Engine backend URL (e.g. https://fundwise-backend.xxx.codeengine.appdomain.cloud/api/v1)
+// via frontend/.env.production or your static host's env vars.
 
-const BASE = '/api/v1'
+const BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1'
 
 function getToken() {
   return localStorage.getItem('fw_token')
