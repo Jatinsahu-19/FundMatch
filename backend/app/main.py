@@ -1,16 +1,90 @@
 """
 FundWise AI — FastAPI Application Entry Point
-Phase 1: Placeholder only. Logic will be added in Phase 3.
+Wires together all routers, middleware, and startup events.
 """
-from fastapi import FastAPI
+import logging
+from contextlib import asynccontextmanager
 
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import settings
+from app.api.routes import health, auth, startups, opportunities, matching, proposals
+from app.services import cloudant_service
+
+# Configure logging
+logging.basicConfig(
+    level=getattr(logging, settings.log_level.upper(), logging.INFO),
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    FastAPI lifespan handler.
+    Code before 'yield' runs on startup.
+    Code after 'yield' runs on shutdown.
+    """
+    # ── Startup ───────────────────────────────────────────────────────────────
+    logger.info("FundWise AI backend starting up...")
+    logger.info(f"Environment: {settings.app_env}")
+
+    # Create Cloudant databases if they do not exist yet
+    try:
+        cloudant_service.initialize_databases()
+        logger.info("Cloudant databases ready.")
+    except Exception as e:
+        logger.error(f"Failed to initialize Cloudant databases: {e}")
+        # Do not crash the server — health endpoint will report the error
+
+    logger.info("FundWise AI backend ready.")
+    yield
+
+    # ── Shutdown ──────────────────────────────────────────────────────────────
+    logger.info("FundWise AI backend shutting down.")
+
+
+# ── App Instance ──────────────────────────────────────────────────────────────
 app = FastAPI(
     title="FundWise AI",
-    description="Agentic AI-powered funding finder for Indian startups",
+    description=(
+        "Agentic AI-powered funding finder for Indian startups. "
+        "Built for AICTE 2026 Problem Statement #18 using IBM Granite and IBM Cloud."
+    ),
     version="0.1.0",
+    lifespan=lifespan,
+    docs_url="/docs",       # Swagger UI at http://localhost:8000/docs
+    redoc_url="/redoc",     # ReDoc at http://localhost:8000/redoc
 )
 
+# ── CORS Middleware ───────────────────────────────────────────────────────────
+# Allows the React frontend (running on a different port) to call the API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-@app.get("/api/v1/health")
-def health_check():
-    return {"status": "ok", "phase": "1 - skeleton"}
+# ── API Routers ───────────────────────────────────────────────────────────────
+API_PREFIX = "/api/v1"
+
+app.include_router(health.router,        prefix=f"{API_PREFIX}/health",        tags=["Health"])
+app.include_router(auth.router,          prefix=f"{API_PREFIX}/auth",           tags=["Authentication"])
+app.include_router(startups.router,      prefix=f"{API_PREFIX}/startups",       tags=["Startup Profile"])
+app.include_router(opportunities.router, prefix=f"{API_PREFIX}/opportunities",  tags=["Opportunities"])
+app.include_router(matching.router,      prefix=f"{API_PREFIX}/matching",       tags=["Matching"])
+app.include_router(proposals.router,     prefix=f"{API_PREFIX}/proposals",      tags=["Proposals"])
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    """Root redirect — points to the API docs."""
+    return {
+        "message": "FundWise AI API is running.",
+        "docs": "/docs",
+        "health": "/api/v1/health",
+    }
