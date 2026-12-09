@@ -1,0 +1,46 @@
+services:
+  # ── Backend: FastAPI Python Service ──
+  - type: web
+    name: fundwise-backend
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: APP_HOST
+        value: 0.0.0.0
+      - key: APP_PORT
+        value: 10000
+      - key: CORS_ORIGINS
+        value: https://fundwise-frontend.onrender.com
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: IBM_WATSONX_API_KEY
+        sync: false
+      - key: IBM_WATSONX_PROJECT_ID
+        sync: false
+      - key: CLOUDANT_URL
+        sync: false
+      - key: CLOUDANT_API_KEY
+        sync: false
+      - key: COS_API_KEY
+        sync: false
+      - key: COS_INSTANCE_CRN
+        sync: false
+      - key: COS_BUCKET_NAME
+        value: fundwise-documents
+      - key: COS_ENDPOINT
+        value: https://s3.eu-gb.cloud-object-storage.appdomain.cloud
+
+  # ── Frontend: Vite React Static Site ──
+  - type: web
+    name: fundwise-frontend
+    env: static
+    plan: free
+    region: oregon
+    rootDir: frontend
+    buildCommand: "npm install && npm run build"
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://fundwise-backend.onrender.com/api/v1
