@@ -21,7 +21,7 @@ import sys
 
 # Load .env file
 from pathlib import Path
-env_path = Path(__file__).parent / ".env"
+env_path = Path(__file__).parent.parent / ".env"
 if not env_path.exists():
     print("[FAIL] .env file not found. Run: Copy-Item .env.example .env")
     sys.exit(1)
