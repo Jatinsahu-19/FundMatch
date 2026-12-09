@@ -1,7 +1,5 @@
 [
   {
-    "_comment": "TEMPLATE ENTRY — Replace with real verified data before Phase 4.",
-    "_comment2": "Visit the official_source_url, verify all fields, update last_verified and verified_by.",
     "_id": "opp_startup-india-seed-fund",
     "type": "funding_opportunity",
     "title": "Startup India Seed Fund Scheme (SISFS)",
@@ -16,59 +14,216 @@
     "eligibility_criteria": [
       "Startup must be recognized by DPIIT",
       "Startup should not have received more than Rs 10 lakh of monetary support under any other Central or State Government scheme",
-      "Startup must not have been incorporated more than 2 years ago at the time of application",
-      "The promoter/founder holding majority stake must not be a promoter/owner of another company receiving benefits under this scheme"
+      "Startup must not have been incorporated more than 2 years ago at the time of application to the incubator",
+      "The promoter/founder holding majority stake must not be a promoter or owner of another company receiving benefits under this scheme"
     ],
     "mandatory_conditions": [
-      "Must be DPIIT recognized — without this, application cannot proceed"
+      "Must be DPIIT recognized — application cannot proceed without this"
     ],
     "required_documents": [
       "DPIIT recognition certificate",
       "Business plan or pitch deck",
       "Team details and CVs",
-      "Financial projections",
-      "Product/service demo or prototype details"
+      "Financial projections for 3 years",
+      "Product or service demo or prototype details"
     ],
     "deadline": null,
     "is_rolling": true,
     "application_url": "https://seedfund.startupindia.gov.in",
     "official_source_url": "https://seedfund.startupindia.gov.in",
-    "last_verified": "YYYY-MM-DD",
-    "verified_by": "REPLACE_WITH_YOUR_NAME",
+    "last_verified": "2026-12-09",
+    "verified_by": "Jatin Sahu",
     "is_active": true,
-    "tags": ["seed funding", "dpiit", "early stage", "all domains", "all india"],
-    "created_at": "2026-12-04T00:00:00Z"
+    "tags": ["seed funding", "dpiit", "early stage", "all domains", "all india", "grant"],
+    "created_at": "2026-12-09T00:00:00Z"
   },
   {
-    "_comment": "TEMPLATE ENTRY 2 — Verify from https://aim.gov.in before using.",
-    "_id": "opp_aim-atal-incubation-centre",
+    "_id": "opp_aim-atal-new-india-challenge",
     "type": "funding_opportunity",
-    "title": "Atal Innovation Mission — Atal Incubation Centres (AIC)",
+    "title": "Atal New India Challenge (ANIC) — AIM, NITI Aayog",
     "organization": "Atal Innovation Mission (AIM)",
     "ministry": "NITI Aayog",
-    "funding_amount_min_inr": null,
+    "funding_amount_min_inr": 5000000,
     "funding_amount_max_inr": 100000000,
-    "funding_type": "incubation",
-    "eligible_domains": ["all"],
-    "eligible_stages": ["idea", "validation", "early_stage"],
+    "funding_type": "grant",
+    "eligible_domains": ["agritech", "edtech", "healthtech", "cleantech", "manufacturing", "other"],
+    "eligible_stages": ["early_stage", "growth"],
     "eligible_locations": ["all_india"],
     "eligibility_criteria": [
-      "PLACEHOLDER — verify eligibility from https://aim.gov.in"
+      "Must be a registered Indian startup or MSME",
+      "Must have a working prototype or proof of concept",
+      "Solution must address a specific challenge defined in the ANIC call",
+      "Startup must not have received prior AIM funding for the same solution"
     ],
     "mandatory_conditions": [
-      "PLACEHOLDER — verify mandatory conditions from https://aim.gov.in"
+      "Solution must address a specific ANIC challenge sector — apply only to relevant open challenges"
     ],
     "required_documents": [
-      "PLACEHOLDER — verify required documents from https://aim.gov.in"
+      "Company registration certificate",
+      "Working prototype or demo video",
+      "Technical solution document",
+      "Team profiles",
+      "Financial statements or projections"
     ],
     "deadline": null,
     "is_rolling": false,
-    "application_url": "https://aim.gov.in",
-    "official_source_url": "https://aim.gov.in",
-    "last_verified": "YYYY-MM-DD",
-    "verified_by": "REPLACE_WITH_YOUR_NAME",
-    "is_active": false,
-    "tags": ["incubation", "aim", "niti aayog", "all domains"],
-    "created_at": "2026-12-04T00:00:00Z"
+    "application_url": "https://aim.gov.in/anic.php",
+    "official_source_url": "https://aim.gov.in/anic.php",
+    "last_verified": "2026-12-09",
+    "verified_by": "Jatin Sahu",
+    "is_active": true,
+    "tags": ["anic", "aim", "niti aayog", "challenge", "prototype", "grant"],
+    "created_at": "2026-12-09T00:00:00Z"
+  },
+  {
+    "_id": "opp_birac-bionest",
+    "type": "funding_opportunity",
+    "title": "BIRAC BIONEST — Biotechnology Incubation and Startup Ecosystem",
+    "organization": "Biotechnology Industry Research Assistance Council (BIRAC)",
+    "ministry": "Department of Biotechnology (DBT), Ministry of Science and Technology",
+    "funding_amount_min_inr": null,
+    "funding_amount_max_inr": 5000000,
+    "funding_type": "incubation",
+    "eligible_domains": ["healthtech", "agritech", "other"],
+    "eligible_stages": ["idea", "validation", "early_stage"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "Startup must be working in biotechnology, healthcare, agri-biotech, or related life sciences domain",
+      "Must be an Indian registered entity or Indian citizen with an innovative idea",
+      "Selected startups are hosted at BIRAC-supported incubators across India"
+    ],
+    "mandatory_conditions": [
+      "Solution must be in biotechnology or life sciences domain"
+    ],
+    "required_documents": [
+      "Company registration or proof of concept document",
+      "Project proposal with technical details",
+      "Team biodata and qualifications",
+      "Letter of intent from BIRAC-supported incubator (if already in contact)"
+    ],
+    "deadline": null,
+    "is_rolling": true,
+    "application_url": "https://birac.nic.in/bionest.php",
+    "official_source_url": "https://birac.nic.in",
+    "last_verified": "2026-12-09",
+    "verified_by": "Jatin Sahu",
+    "is_active": true,
+    "tags": ["birac", "biotech", "healthcare", "agritech", "incubation", "dbt"],
+    "created_at": "2026-12-09T00:00:00Z"
+  },
+  {
+    "_id": "opp_dst-nidhi-prayas",
+    "type": "funding_opportunity",
+    "title": "DST NIDHI PRAYAS — Promoting and Accelerating Young and Aspiring Innovators",
+    "organization": "National Initiative for Developing and Harnessing Innovations (NIDHI)",
+    "ministry": "Department of Science and Technology (DST)",
+    "funding_amount_min_inr": 1000000,
+    "funding_amount_max_inr": 1500000,
+    "funding_type": "grant",
+    "eligible_domains": ["all"],
+    "eligible_stages": ["idea", "validation"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "Innovator must have an innovative idea with potential for commercialization",
+      "Must apply through a DST-supported PRAYAS Centre or Technology Business Incubator (TBI)",
+      "Individual innovator, startup, or small team may apply",
+      "Idea should not have received more than Rs 10 lakh in prior government funding"
+    ],
+    "mandatory_conditions": [
+      "Application must be routed through a DST-supported PRAYAS Centre or TBI"
+    ],
+    "required_documents": [
+      "Detailed project proposal",
+      "Proof of innovative concept (prototype, patent filing, or equivalent)",
+      "Team details",
+      "No-objection certificate from institution if applicable"
+    ],
+    "deadline": null,
+    "is_rolling": true,
+    "application_url": "https://nidhi.dst.gov.in/prayas.php",
+    "official_source_url": "https://nidhi.dst.gov.in",
+    "last_verified": "2026-12-09",
+    "verified_by": "Jatin Sahu",
+    "is_active": true,
+    "tags": ["dst", "nidhi", "prayas", "innovator", "early idea", "grant", "tbi"],
+    "created_at": "2026-12-09T00:00:00Z"
+  },
+  {
+    "_id": "opp_msme-cgtmse",
+    "type": "funding_opportunity",
+    "title": "CGTMSE — Credit Guarantee Fund Trust for Micro and Small Enterprises",
+    "organization": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises (MSME)",
+    "funding_amount_min_inr": 100000,
+    "funding_amount_max_inr": 50000000,
+    "funding_type": "loan",
+    "eligible_domains": ["all"],
+    "eligible_stages": ["early_stage", "growth", "scale"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "Must be a Micro or Small Enterprise as defined under MSME Act",
+      "Business must be a new or existing viable project",
+      "Loan applied through a member lending institution (bank or NBFC) registered with CGTMSE",
+      "Collateral-free loans up to Rs 5 crore are covered under the guarantee"
+    ],
+    "mandatory_conditions": [
+      "Must qualify as a Micro or Small Enterprise under the MSME definition",
+      "Loan must be applied through a CGTMSE member lending institution"
+    ],
+    "required_documents": [
+      "MSME registration certificate (Udyam Registration)",
+      "Business plan or project report",
+      "Bank account statements for 6 months",
+      "Income tax returns if applicable",
+      "KYC documents of promoters"
+    ],
+    "deadline": null,
+    "is_rolling": true,
+    "application_url": "https://www.cgtmse.in",
+    "official_source_url": "https://www.cgtmse.in",
+    "last_verified": "2026-12-09",
+    "verified_by": "Jatin Sahu",
+    "is_active": true,
+    "tags": ["msme", "cgtmse", "loan", "credit guarantee", "collateral free", "working capital"],
+    "created_at": "2026-12-09T00:00:00Z"
+  },
+  {
+    "_id": "opp_tdb-startup-grant",
+    "type": "funding_opportunity",
+    "title": "Technology Development Board (TDB) — Startup Technology Grant",
+    "organization": "Technology Development Board (TDB)",
+    "ministry": "Department of Science and Technology (DST)",
+    "funding_amount_min_inr": 5000000,
+    "funding_amount_max_inr": 100000000,
+    "funding_type": "grant",
+    "eligible_domains": ["all"],
+    "eligible_stages": ["early_stage", "growth"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "Must be an Indian company registered under Companies Act",
+      "Technology must be indigenous or developed in India",
+      "Project must be in commercialization or scaling stage — not pure R&D",
+      "Company must have matching funding capacity (TDB provides up to 50% of project cost)"
+    ],
+    "mandatory_conditions": [
+      "Technology must be indigenous — foreign-licensed technologies are not eligible",
+      "Company must demonstrate matching fund availability for at least 50% of project cost"
+    ],
+    "required_documents": [
+      "Detailed project report (DPR)",
+      "Company registration and audited financial statements",
+      "Technology ownership documents or IP filings",
+      "Market feasibility study",
+      "Details of matching funds"
+    ],
+    "deadline": null,
+    "is_rolling": true,
+    "application_url": "https://tdb.gov.in/funding-schemes/",
+    "official_source_url": "https://tdb.gov.in",
+    "last_verified": "2026-12-09",
+    "verified_by": "Jatin Sahu",
+    "is_active": true,
+    "tags": ["tdb", "dst", "technology", "indigenous", "commercialization", "grant", "scaling"],
+    "created_at": "2026-12-09T00:00:00Z"
   }
 ]
