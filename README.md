@@ -1,4 +1,4 @@
-# FundWise AI
+# FundMatch AI
 
 An intelligent, agentic AI-powered funding finder for Indian startups 
 
@@ -110,4 +110,4 @@ npm run dev
 ## Project Phase
 
 Currently in **Phase 1 — Planning and Architecture**.
-See [`fundwise-ai-plan.md`](fundwise-ai-plan.md) for the full implementation roadmap.
+See [`FundMatch-ai-plan.md`](FundMatch-ai-plan.md) for the full implementation roadmap.
