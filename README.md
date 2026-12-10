@@ -1,6 +1,6 @@
 # FundWise AI
 
-An intelligent, agentic AI-powered funding finder for Indian startups — built for AICTE 2026 Problem Statement #18.
+An intelligent, agentic AI-powered funding finder for Indian startups 
 
 ## What It Does
 
