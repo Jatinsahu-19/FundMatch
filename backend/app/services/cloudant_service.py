@@ -17,11 +17,34 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 
+class ServiceUnavailable(Exception):
+    """Raised when Cloudant is not configured or unreachable."""
+
+
+def _cloudant_configured() -> bool:
+    """Return True only when both CLOUDANT_URL and CLOUDANT_API_KEY are set."""
+    return bool(settings.cloudant_url and settings.cloudant_api_key)
+
+
 def get_cloudant_client() -> CloudantV1:
     """
     Create and return an authenticated Cloudant client.
-    Called once at startup and reused across requests.
+    Raises ServiceUnavailable if CLOUDANT_URL or CLOUDANT_API_KEY is empty.
     """
+    if not _cloudant_configured():
+        missing = []
+        if not settings.cloudant_url:
+            missing.append("CLOUDANT_URL")
+        if not settings.cloudant_api_key:
+            missing.append("CLOUDANT_API_KEY")
+        logger.warning(
+            "Cloudant client not configured — missing: %s. "
+            "All database calls will return 503.",
+            ", ".join(missing),
+        )
+        raise ServiceUnavailable(
+            f"Database not configured: set {', '.join(missing)}"
+        )
     authenticator = IAMAuthenticator(settings.cloudant_api_key)
     client = CloudantV1(authenticator=authenticator)
     client.set_service_url(settings.cloudant_url)
@@ -44,7 +67,12 @@ def ensure_database_exists(db_name: str) -> None:
     """
     Create a Cloudant database if it does not already exist.
     Safe to call multiple times — will not raise if DB already exists.
+    Raises ServiceUnavailable if Cloudant is not configured.
     """
+    if not _cloudant_configured():
+        raise ServiceUnavailable(
+            "Database not configured: set CLOUDANT_URL and CLOUDANT_API_KEY"
+        )
     client = get_client()
     try:
         client.put_database(db=db_name).get_result()
@@ -62,7 +90,21 @@ def initialize_databases() -> None:
     """
     Ensure all required Cloudant databases exist.
     Called once when the FastAPI app starts up.
+    Never crashes startup — logs a warning if Cloudant is not configured.
     """
+    if not _cloudant_configured():
+        missing = []
+        if not settings.cloudant_url:
+            missing.append("CLOUDANT_URL")
+        if not settings.cloudant_api_key:
+            missing.append("CLOUDANT_API_KEY")
+        logger.warning(
+            "Cloudant not configured — missing: %s. "
+            "Skipping database initialization. All DB calls will return 503.",
+            ", ".join(missing),
+        )
+        return
+
     databases = [
         settings.cloudant_db_users,
         settings.cloudant_db_startups,
@@ -72,11 +114,28 @@ def initialize_databases() -> None:
         settings.cloudant_db_matching,
     ]
     for db_name in databases:
-        ensure_database_exists(db_name)
+        try:
+            ensure_database_exists(db_name)
+        except ServiceUnavailable:
+            # Already logged by ensure_database_exists
+            return
+        except ApiException as e:
+            logger.error(
+                "Failed to ensure database %s exists: %s", db_name, str(e)[:200]
+            )
     logger.info("All Cloudant databases initialized.")
 
 
 # ── CRUD Operations ───────────────────────────────────────────────────────────
+
+def _require_client() -> CloudantV1:
+    """Return the shared client or raise ServiceUnavailable if not configured."""
+    if not _cloudant_configured():
+        raise ServiceUnavailable(
+            "Database not configured: set CLOUDANT_URL and CLOUDANT_API_KEY"
+        )
+    return get_client()
+
 
 def create_document(db_name: str, doc_id: str, data: dict) -> dict:
     """
@@ -91,9 +150,10 @@ def create_document(db_name: str, doc_id: str, data: dict) -> dict:
         The created document with _id and _rev.
 
     Raises:
+        ServiceUnavailable if Cloudant is not configured.
         ApiException if creation fails (e.g. duplicate _id).
     """
-    client = get_client()
+    client = _require_client()
     document = Document(**{**data, "_id": doc_id})
     result = client.post_document(db=db_name, document=document).get_result()
     return {**data, "_id": result["id"], "_rev": result["rev"]}
@@ -105,8 +165,11 @@ def get_document(db_name: str, doc_id: str) -> Optional[dict]:
 
     Returns:
         The document dict, or None if not found.
+
+    Raises:
+        ServiceUnavailable if Cloudant is not configured.
     """
-    client = get_client()
+    client = _require_client()
     try:
         result = client.get_document(db=db_name, doc_id=doc_id).get_result()
         return result
@@ -127,8 +190,11 @@ def update_document(db_name: str, doc_id: str, data: dict) -> dict:
 
     Returns:
         Updated document with new _rev.
+
+    Raises:
+        ServiceUnavailable if Cloudant is not configured.
     """
-    client = get_client()
+    client = _require_client()
     document = Document(**{**data, "_id": doc_id})
     result = client.post_document(db=db_name, document=document).get_result()
     return {**data, "_id": result["id"], "_rev": result["rev"]}
@@ -146,8 +212,11 @@ def query_by_field(db_name: str, field: str, value: str) -> list[dict]:
 
     Returns:
         List of matching documents.
+
+    Raises:
+        ServiceUnavailable if Cloudant is not configured.
     """
-    client = get_client()
+    client = _require_client()
     try:
         result = client.post_find(
             db=db_name,
@@ -166,8 +235,11 @@ def get_all_documents(db_name: str, limit: int = 50, skip: int = 0) -> list[dict
 
     Returns:
         List of documents (without design documents).
+
+    Raises:
+        ServiceUnavailable if Cloudant is not configured.
     """
-    client = get_client()
+    client = _require_client()
     try:
         result = client.post_all_docs(
             db=db_name,

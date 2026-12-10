@@ -5,8 +5,9 @@ Wires together all routers, middleware, and startup events.
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.api.routes import health, auth, startups, opportunities, matching, proposals
@@ -68,6 +69,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ── Exception Handlers ─────────────────────────────────────────────────────────
+
+
+@app.exception_handler(cloudant_service.ServiceUnavailable)
+async def service_unavailable_handler(_: Request, exc: cloudant_service.ServiceUnavailable):
+    """Return a clean 503 JSON instead of a 500 traceback when Cloudant is not configured."""
+    return JSONResponse(
+        status_code=503,
+        content={"detail": str(exc) or "Database not configured: set CLOUDANT_URL and CLOUDANT_API_KEY"},
+    )
+
 
 # ── API Routers ───────────────────────────────────────────────────────────────
 API_PREFIX = "/api/v1"

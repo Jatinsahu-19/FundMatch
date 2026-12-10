@@ -8,6 +8,23 @@
 
 const BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1'
 
+class ApiError extends Error {
+  constructor(message, status, detail) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.detail = detail
+  }
+}
+
+class NetworkError extends Error {
+  constructor(message) {
+    super(message)
+    this.name = 'NetworkError'
+    this.isNetworkError = true
+  }
+}
+
 function getToken() {
   return localStorage.getItem('fw_token')
 }
@@ -17,18 +34,35 @@ async function request(method, path, body = null) {
   const token = getToken()
   if (token) headers['Authorization'] = `Bearer ${token}`
 
-  const res = await fetch(`${BASE}${path}`, {
-    method,
-    headers,
-    body: body ? JSON.stringify(body) : null,
-  })
+  let res
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : null,
+    })
+  } catch (err) {
+    // Network failure, CORS error, DNS failure, etc.
+    throw new NetworkError(
+      err.message || 'Network error — could not reach the server. Check your internet connection or the backend URL.'
+    )
+  }
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }))
-    throw new Error(err.detail || `HTTP ${res.status}`)
+    let detail = res.statusText
+    try {
+      const body = await res.json()
+      detail = body.detail || body.message || JSON.stringify(body).slice(0, 200)
+    } catch {
+      // Not JSON — use status text
+    }
+    throw new ApiError(`HTTP ${res.status}: ${detail}`, res.status, detail)
   }
+
   return res.json()
 }
+
+export { ApiError, NetworkError }
 
 export const api = {
   // Auth

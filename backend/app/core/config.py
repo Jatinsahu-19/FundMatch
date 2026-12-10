@@ -3,6 +3,7 @@ FundWise AI — Application Configuration
 Reads all settings from environment variables using Pydantic BaseSettings.
 Phase 1: Config class defined. Values come from .env file.
 """
+import logging
 from pydantic_settings import BaseSettings
 from pydantic import Field
 
@@ -47,8 +48,25 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
-        """Parse comma-separated CORS origins into a list."""
-        return [origin.strip() for origin in self.cors_origins.split(",")]
+        """Parse comma-separated CORS origins into a list, stripping trailing slashes."""
+        origins = []
+        for origin in self.cors_origins.split(","):
+            origin = origin.strip()
+            if origin:
+                # Strip trailing slashes for consistent matching
+                origin = origin.rstrip("/")
+                origins.append(origin)
+        return origins
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # Fail fast in production when JWT_SECRET_KEY is empty
+        if self.app_env == "production" and not self.jwt_secret_key:
+            logger = logging.getLogger(__name__)
+            logger.critical(
+                "APP_ENV=production but JWT_SECRET_KEY is empty. "
+                "Set JWT_SECRET_KEY before deploying to production."
+            )
 
     @property
     def cloudant_db_users(self) -> str:

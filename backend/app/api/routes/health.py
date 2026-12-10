@@ -1,6 +1,7 @@
 """
 FundWise AI — Health Check Routes
 Tests connectivity to all services and returns their status.
+Never returns secret values.
 """
 import logging
 from fastapi import APIRouter
@@ -11,14 +12,32 @@ from app.services import cloudant_service
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
+# Required environment variables for the backend to function
+_REQUIRED_VARS = [
+    "CLOUDANT_URL",
+    "CLOUDANT_API_KEY",
+    "JWT_SECRET_KEY",
+]
+
+
+def _missing_vars() -> list[str]:
+    """Return names of required env vars that are empty, without exposing values."""
+    missing = []
+    for var in _REQUIRED_VARS:
+        if not getattr(settings, var.lower(), ""):
+            missing.append(var)
+    return missing
+
 
 @router.get("")
 def health_check():
-    """Basic health check — always returns 200 if the backend is running."""
+    """Basic health check — returns 200 if backend is running, lists missing config."""
+    missing = _missing_vars()
     return {
-        "status": "ok",
+        "status": "ok" if not missing else "degraded",
         "version": "0.1.0",
         "phase": "3 - Backend Foundation",
+        "missing_config": missing,
     }
 
 
@@ -26,22 +45,37 @@ def health_check():
 def services_health():
     """
     Check connectivity to all IBM Cloud services and ChromaDB.
-    Returns individual status for each service.
+    Returns individual status for each service. Never exposes secret values.
     """
     results = {}
 
+    # ── Configuration ─────────────────────────────────────────────────────────
+    missing = _missing_vars()
+    results["configuration"] = {
+        "status": "ok" if not missing else "error",
+        "detail": f"Missing required vars: {', '.join(missing)}" if missing else None,
+    }
+
     # ── Cloudant ──────────────────────────────────────────────────────────────
-    try:
-        from ibmcloudant.cloudant_v1 import CloudantV1
-        client = cloudant_service.get_client()
-        info = client.get_server_information().get_result()
+    if not settings.cloudant_url or not settings.cloudant_api_key:
         results["cloudant"] = {
-            "status": "connected",
-            "version": info.get("version", "unknown"),
+            "status": "not_configured",
+            "detail": "CLOUDANT_URL and/or CLOUDANT_API_KEY not set",
         }
-    except Exception as e:
-        logger.error(f"Cloudant health check failed: {e}")
-        results["cloudant"] = {"status": "error", "detail": str(e)[:100]}
+    else:
+        try:
+            client = cloudant_service.get_client()
+            info = client.get_server_information().get_result()
+            results["cloudant"] = {
+                "status": "connected",
+                "version": info.get("version", "unknown"),
+            }
+        except Exception as e:
+            logger.error(f"Cloudant health check failed: {e}")
+            results["cloudant"] = {
+                "status": "error",
+                "detail": "Cloudant connection failed",
+            }
 
     # ── watsonx.ai ────────────────────────────────────────────────────────────
     try:
@@ -54,12 +88,11 @@ def services_health():
             credentials=credentials,
             project_id=settings.ibm_watsonx_project_id,
         )
-        # Light check — just verify the client initializes without error
         _ = client.foundation_models.TextModels
         results["watsonx_ai"] = {"status": "connected"}
     except Exception as e:
         logger.error(f"watsonx.ai health check failed: {e}")
-        results["watsonx_ai"] = {"status": "error", "detail": str(e)[:100]}
+        results["watsonx_ai"] = {"status": "error", "detail": "watsonx.ai connection failed"}
 
     # ── ChromaDB ──────────────────────────────────────────────────────────────
     try:
@@ -71,10 +104,10 @@ def services_health():
         results["chromadb"] = {"status": "ready"}
     except Exception as e:
         logger.error(f"ChromaDB health check failed: {e}")
-        results["chromadb"] = {"status": "error", "detail": str(e)[:100]}
+        results["chromadb"] = {"status": "error", "detail": "ChromaDB connection failed"}
 
     # ── Overall status ────────────────────────────────────────────────────────
-    all_ok = all(v.get("status") in ("connected", "ready") for v in results.values())
+    all_ok = all(v.get("status") in ("connected", "ready", "ok") for v in results.values())
 
     return {
         "overall": "ok" if all_ok else "degraded",
