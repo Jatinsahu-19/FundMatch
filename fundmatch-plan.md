@@ -1,4 +1,4 @@
-# FundWise AI – Phase 1 Architecture and Planning Document
+# FundMatch – Phase 1 Architecture and Planning Document
 
 ## Top-Level Overview
 
@@ -66,7 +66,7 @@ Before implementing any IBM Cloud service, verify these items in your account da
 
 **Folder Structure:**
 ```
-FundWise-AI/
+FundMatch/
 ├── frontend/
 │   ├── public/
 │   └── src/
@@ -131,7 +131,7 @@ FundWise-AI/
 │   └── database_schema.md
 ├── .env.example
 ├── .gitignore
-├── fundwise-ai-plan.md               # This file
+├── fundmatch-plan.md               # This file
 └── README.md
 ```
 
