@@ -52,7 +52,7 @@ app = FastAPI(
     title="FundWise AI",
     description=(
         "Agentic AI-powered funding finder for Indian startups. "
-        "Built for AICTE 2026 Problem Statement #18 using IBM Granite and IBM Cloud."
+        "Discover government grants, evaluate eligibility, and generate proposal drafts."
     ),
     version="0.1.0",
     lifespan=lifespan,

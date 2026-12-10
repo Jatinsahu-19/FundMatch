@@ -10,14 +10,13 @@ export default function LandingPage() {
       {/* Hero */}
       <section style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)', padding: '4rem 0' }}>
         <div className="container" style={{ maxWidth: 760, textAlign: 'center' }}>
-          <span className="badge badge-info" style={{ marginBottom: '1rem' }}>AICTE 2026 · Problem Statement #18</span>
           <h1 style={{ marginBottom: '1rem', lineHeight: 1.2 }}>
             Discover Indian Government Funding for Your Startup
           </h1>
           <p style={{ fontSize: '1.1rem', color: 'var(--muted)', marginBottom: '2rem', lineHeight: 1.7 }}>
-            FundWise AI uses IBM Granite and agentic AI to match your startup profile against
-            verified government grants, evaluate your eligibility, and generate customized
-            proposal drafts — with human review at every step.
+            FundWise AI matches your startup profile against verified government grants,
+            evaluates your eligibility, and helps you generate customized proposal drafts
+            — with human review at every step.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             {user ? (
@@ -40,7 +39,7 @@ export default function LandingPage() {
             {[
               { n: '1', title: 'Create Your Profile', desc: 'Tell us about your startup — domain, stage, location, and funding needs.' },
               { n: '2', title: 'AI Matching', desc: 'Our 5 specialized agents score and rank all relevant government schemes for your profile.' },
-              { n: '3', title: 'Generate Proposals', desc: 'IBM Granite drafts customized application sections. You review, edit, and approve.' },
+              { n: '3', title: 'Generate Proposals', desc: 'Draft customized application sections. You review, edit, and approve.' },
             ].map(f => (
               <div key={f.n} className="card">
                 <div style={{
@@ -102,7 +101,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer style={{ borderTop: '1px solid var(--border)', padding: '1.5rem 0', textAlign: 'center', color: 'var(--muted)', fontSize: '0.85rem' }}>
-        FundWise AI · Built with IBM Granite and IBM Cloud · AICTE 2026
+        FundWise AI
       </footer>
     </div>
   )
