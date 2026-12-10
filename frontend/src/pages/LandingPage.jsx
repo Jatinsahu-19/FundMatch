@@ -10,11 +10,14 @@ export default function LandingPage() {
       {/* Hero */}
       <section style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)', padding: '4rem 0' }}>
         <div className="container" style={{ maxWidth: 760, textAlign: 'center' }}>
-          <h1 style={{ marginBottom: '1rem', lineHeight: 1.2 }}>
-            Discover Indian Government Funding for Your Startup
+          <h1 style={{ marginBottom: '0.5rem', lineHeight: 1.2 }}>
+            FundMatch
           </h1>
+          <p style={{ fontSize: '1.2rem', color: 'var(--accent-dark)', fontWeight: 600, marginBottom: '1.5rem' }}>
+            AI-powered funding finder
+          </p>
           <p style={{ fontSize: '1.1rem', color: 'var(--muted)', marginBottom: '2rem', lineHeight: 1.7 }}>
-            FundWise AI matches your startup profile against verified government grants,
+            FundMatch matches your startup profile against verified government grants,
             evaluates your eligibility, and helps you generate customized proposal drafts
             — with human review at every step.
           </p>
@@ -91,7 +94,7 @@ export default function LandingPage() {
       <section style={{ padding: '2rem 0' }}>
         <div className="container">
           <div className="alert alert-warning" style={{ maxWidth: 760, margin: '0 auto' }}>
-            <strong>Important:</strong> FundWise AI is an intelligent assistant, not an official government portal.
+            <strong>Important:</strong> FundMatch is an intelligent assistant, not an official government portal.
             All AI-generated eligibility assessments and proposal drafts require human review before use.
             Funding data is sourced from official government websites and verified manually.
             Always confirm details directly with the official scheme portal before applying.
@@ -101,7 +104,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer style={{ borderTop: '1px solid var(--border)', padding: '1.5rem 0', textAlign: 'center', color: 'var(--muted)', fontSize: '0.85rem' }}>
-        FundWise AI
+        FundMatch · AI-powered funding finder
       </footer>
     </div>
   )

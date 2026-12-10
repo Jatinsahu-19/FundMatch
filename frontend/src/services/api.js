@@ -1,4 +1,4 @@
-// FundWise AI — API service layer
+// FundMatch — API service layer
 // All calls go through this file so the base URL is in one place.
 //
 // In development, Vite proxies /api → http://localhost:8000 (see vite.config.js),

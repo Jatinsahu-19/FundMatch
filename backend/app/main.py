@@ -1,5 +1,5 @@
 """
-FundWise AI — FastAPI Application Entry Point
+FundMatch — FastAPI Application Entry Point
 Wires together all routers, middleware, and startup events.
 """
 import logging
@@ -29,7 +29,7 @@ async def lifespan(app: FastAPI):
     Code after 'yield' runs on shutdown.
     """
     # ── Startup ───────────────────────────────────────────────────────────────
-    logger.info("FundWise AI backend starting up...")
+    logger.info("FundMatch backend starting up...")
     logger.info(f"Environment: {settings.app_env}")
 
     # Create Cloudant databases if they do not exist yet
@@ -40,16 +40,16 @@ async def lifespan(app: FastAPI):
         logger.error(f"Failed to initialize Cloudant databases: {e}")
         # Do not crash the server — health endpoint will report the error
 
-    logger.info("FundWise AI backend ready.")
+    logger.info("FundMatch backend ready.")
     yield
 
     # ── Shutdown ──────────────────────────────────────────────────────────────
-    logger.info("FundWise AI backend shutting down.")
+    logger.info("FundMatch backend shutting down.")
 
 
 # ── App Instance ──────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="FundWise AI",
+    title="FundMatch",
     description=(
         "Agentic AI-powered funding finder for Indian startups. "
         "Discover government grants, evaluate eligibility, and generate proposal drafts."
@@ -97,7 +97,7 @@ app.include_router(proposals.router,     prefix=f"{API_PREFIX}/proposals",      
 def root():
     """Root redirect — points to the API docs."""
     return {
-        "message": "FundWise AI API is running.",
+        "message": "FundMatch API is running.",
         "docs": "/docs",
         "health": "/api/v1/health",
     }

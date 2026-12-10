@@ -19,7 +19,7 @@ export default function Navbar() {
     }}>
       <div className="container" style={{ display: 'flex', alignItems: 'center', height: 56, gap: '1.5rem' }}>
         <Link to="/" style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text)', textDecoration: 'none' }}>
-          FundWise AI
+          FundMatch
         </Link>
 
         <div style={{ flex: 1 }} />

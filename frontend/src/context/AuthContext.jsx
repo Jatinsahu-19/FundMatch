@@ -1,4 +1,4 @@
-// FundWise AI — Auth Context
+// FundMatch — Auth Context
 // Provides login state and user info to the whole app.
 import { createContext, useContext, useState, useEffect } from 'react'
 import { api } from '../services/api'
