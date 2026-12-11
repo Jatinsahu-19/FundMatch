@@ -51,6 +51,16 @@ class StartupProfileCreate(BaseModel):
     incorporation_status: IncorporationStatusEnum
     dpiit_number: Optional[str] = None
 
+    # Optional MSME classification fields (for CGTMSE and other MSME schemes)
+    # MSME definition per MSME Act 2006 (revised 2020):
+    # Micro: Investment ≤ ₹1 Cr & Turnover ≤ ₹5 Cr
+    # Small: Investment ≤ ₹10 Cr & Turnover ≤ ₹50 Cr
+    # Medium: Investment ≤ ₹50 Cr & Turnover ≤ ₹250 Cr
+    investment_in_plant_machinery_inr: Optional[int] = Field(default=None, ge=0, description="Investment in plant & machinery / equipment (₹)")
+    annual_turnover_inr: Optional[int] = Field(default=None, ge=0, description="Annual turnover (₹)")
+    udyam_registration_number: Optional[str] = Field(default=None, description="Udyam Registration Number (e.g. UDYAM-XX-XXXXXXXX)")
+    msme_classification: Optional[str] = Field(default=None, description="Auto-classified MSME category: micro/small/medium/none")
+
 
 class StartupProfileInDB(StartupProfileCreate):
     """Full model stored in Cloudant."""

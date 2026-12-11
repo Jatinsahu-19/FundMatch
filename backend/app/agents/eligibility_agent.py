@@ -35,10 +35,12 @@ class EligibilityEvaluationAgent:
         mandatory_failed = []
 
         # ── 1. Mandatory conditions ───────────────────────────────────────────
+        mandatory_results = []
         for condition in opportunity.get("mandatory_conditions", []):
             result = self._check_mandatory(startup, condition)
             details.append({"check": condition, "type": "mandatory", **result})
-            if not result["passed"]:
+            mandatory_results.append(result)
+            if result["passed"] is False:
                 mandatory_failed.append(condition)
 
         if mandatory_failed:
@@ -81,7 +83,8 @@ class EligibilityEvaluationAgent:
             free_text_results.append(ft_result)
 
         # ── Compute final status ──────────────────────────────────────────────
-        all_checks = [stage_result, domain_result, location_result, incorporation_result] + free_text_results
+        # Include mandatory condition results in final status computation
+        all_checks = mandatory_results + [stage_result, domain_result, location_result, incorporation_result] + free_text_results
         passed = sum(1 for c in all_checks if c.get("passed") is True)
         total = len(all_checks)
 
@@ -113,7 +116,7 @@ class EligibilityEvaluationAgent:
     def _check_mandatory(self, startup: dict, condition: str) -> dict:
         """
         Deterministic check for mandatory conditions.
-        Currently checks DPIIT recognition specifically.
+        Currently checks DPIIT recognition and MSME classification specifically.
         """
         condition_lower = condition.lower()
         if "dpiit" in condition_lower:
@@ -122,8 +125,78 @@ class EligibilityEvaluationAgent:
                 "passed": is_dpiit,
                 "message": "DPIIT recognized" if is_dpiit else "DPIIT recognition required but not confirmed",
             }
+        
+        # Check for MSME / Micro / Small Enterprise mandatory conditions
+        if any(kw in condition_lower for kw in ["msme", "micro enterprise", "small enterprise", "micro or small", "msme definition"]):
+            msme_classification = startup.get("msme_classification")
+            investment = startup.get("investment_in_plant_machinery_inr")
+            turnover = startup.get("annual_turnover_inr")
+            udyam = startup.get("udyam_registration_number")
+            
+            # Check if startup has MSME classification data
+            if not msme_classification:
+                # Try to auto-classify if investment and turnover are provided
+                if investment is not None and turnover is not None:
+                    msme_classification = self._classify_msme(investment, turnover)
+                    # Store for reference (not persisted)
+                    startup["msme_classification"] = msme_classification
+            
+            if msme_classification in ("micro", "small"):
+                return {
+                    "passed": True,
+                    "message": f"Qualifies as {msme_classification.capitalize()} Enterprise under MSME definition (Investment: Rs {investment:,}, Turnover: Rs {turnover:,})",
+                }
+            elif msme_classification == "medium":
+                return {
+                    "passed": False,
+                    "message": f"Classified as Medium Enterprise - CGTMSE covers only Micro & Small Enterprises (Investment: Rs {investment:,}, Turnover: Rs {turnover:,})",
+                }
+            elif msme_classification == "none":
+                return {
+                    "passed": False,
+                    "message": f"Exceeds MSME limits - not a Micro or Small Enterprise (Investment: Rs {investment:,}, Turnover: Rs {turnover:,})",
+                }
+            else:
+                # Missing MSME data - flag as uncertain with clear explanation
+                missing_fields = []
+                if investment is None:
+                    missing_fields.append("investment in plant & machinery/equipment")
+                if turnover is None:
+                    missing_fields.append("annual turnover")
+                if udyam is None:
+                    missing_fields.append("Udyam Registration Number")
+                
+                return {
+                    "passed": None,
+                    "message": (
+                        f"MSME classification cannot be verified — missing: {', '.join(missing_fields)}. "
+                        f"CGTMSE requires Micro or Small Enterprise classification per MSME Act."
+                    ),
+                }
+        
         # For other mandatory conditions, flag as uncertain (requires human check)
         return {"passed": None, "message": f"Manual verification required: {condition[:60]}"}
+
+    def _classify_msme(self, investment_inr: int, turnover_inr: int) -> str:
+        """
+        Classify enterprise per MSME Act 2006 (revised 2020).
+        Micro:    Investment <= 1 Cr  AND Turnover <= 5 Cr
+        Small:    Investment <= 10 Cr AND Turnover <= 50 Cr
+        Medium:   Investment <= 50 Cr AND Turnover <= 250 Cr
+        Above Medium: exceeds Medium limits
+        """
+        # Convert to crores for comparison
+        inv_cr = investment_inr / 1_00_00_000
+        turn_cr = turnover_inr / 1_00_00_000
+        
+        if inv_cr <= 1 and turn_cr <= 5:
+            return "micro"
+        elif inv_cr <= 10 and turn_cr <= 50:
+            return "small"
+        elif inv_cr <= 50 and turn_cr <= 250:
+            return "medium"
+        else:
+            return "none"
 
     def _check_stage(self, startup: dict, opportunity: dict) -> dict:
         """Check if startup stage is in the opportunity's eligible stages."""

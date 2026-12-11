@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — FundMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314D',
+        'light-on-primary-container': '#ECF1FF',
+        'light-secondary': '#364764',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ECF1FF',
+        'light-on-secondary-container': '#1F314D',
+        'light-tertiary': '#613F20',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE2',
+        'light-on-tertiary-container': '#47290C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E2E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#EFF0F9',
+        'light-surface-container-high': '#E4E2E5',
+        'light-surface-container-highest': '#DBD9DC',
+        'light-on-surface': '#0B1F3A',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#0B1F3A',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B5C7EA',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#1F314D',
+        'dark-primary-container': '#0B1F3A',
+        'dark-on-primary-container': '#ECF1FF',
+        'dark-secondary': '#C0C6D6',
+        'dark-on-secondary': '#2A313C',
+        'dark-secondary-container': '#414754',
+        'dark-on-secondary-container': '#DCE2F2',
+        'dark-tertiary': '#EEBD94',
+        'dark-on-tertiary': '#47290C',
+        'dark-tertiary-container': '#321800',
+        'dark-on-tertiary-container': '#FFDCC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1F3A',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#0B1F3A',
+        'dark-surface-dim': '#071C36',
+        'dark-surface-bright': '#1F314D',
+        'dark-surface-container-lowest': '#071C36',
+        'dark-surface-container-low': '#122744',
+        'dark-surface-container': '#1F314D',
+        'dark-surface-container-high': '#2A3D5C',
+        'dark-surface-container-highest': '#364764',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#364764',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#0B1F3A',
+        'dark-inverse-primary': '#0B1F3A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Minimal Institutional Top Bar (Auth: No App Nav) -->
+  <header class="bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../fundmatch-homepage/FundMatchHomepage.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+          <rect width="32" height="32" rx="2" fill="#0B1F3A"></rect>
+          <path d="M9 8H23V11.5H12.5V14.5H20.5V18H12.5V24H9V8Z" fill="#FFFFFF"></path>
+          <rect x="17" y="20.5" width="6" height="3.5" fill="#B5C7EA"></rect>
+        </svg>
+        <span class="font-display text-title-lg text-light-on-surface leading-none tracking-tight" data-design-text-token="title-lg">FundMatch</span>
+      </a>
+      <span class="font-mono text-label-sm uppercase tracking-wider text-light-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">
+        Discover. Qualify. Secure Funding.
+      </span>
+    </div>
+  </header>
+
+  <!-- Centered Auth Container -->
+  <main class="flex-1 flex items-center justify-center px-gutter-lg py-section-sm md:py-section-md">
+    <div class="w-full max-w-lg bg-light-surface border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm p-gutter-xl md:p-10">
+
+      <!-- Heading & Supporting Text -->
+      <div class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+        <span class="font-mono text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">
+          Startup Registration
+        </span>
+        <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Create Your Account
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Register your startup profile to access central and state government funding discovery, eligibility evaluation, and AI-assisted proposal preparation.
+        </p>
+      </div>
+
+      <!-- Form-Level Validation Banner (Hidden until validation triggers) -->
+      <div id="register-error-banner" role="alert" class="hidden mt-gutter-lg bg-light-error-container border border-light-error rounded-sm px-gutter-md py-3 flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-light-on-error-container shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <p id="register-error-text" class="font-body text-body-sm text-light-on-error-container" data-design-text-token="body-sm">
+          Please review the highlighted fields before creating your account.
+        </p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="register-form" novalidate class="mt-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Full Name -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="reg-fullname" class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">
+            Full Name
+          </label>
+          <input id="reg-fullname" name="fullName" type="text" autocomplete="name" required placeholder="Ananya Sharma" class="w-full h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <p id="reg-fullname-error" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+            Please enter your full name.
+          </p>
+        </div>
+
+        <!-- Email Address -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="reg-email" class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">
+            Email Address
+          </label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required placeholder="founder@company.in" class="w-full h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <p id="reg-email-error" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+            Enter a valid work email address.
+          </p>
+        </div>
+
+        <!-- Password & Confirm Password -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-password" class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">
+              Password
+            </label>
+            <div class="relative">
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" required placeholder="8+ characters" class="w-full h-11 pl-gutter-md pr-10 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" data-toggle-target="reg-password" aria-label="Show password" aria-pressed="false" class="pwd-toggle absolute inset-y-0 right-0 px-3 flex items-center justify-center text-light-on-surface-variant hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="reg-password-error" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+              Must be at least 8 characters.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-confirm-password" class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">
+              Confirm Password
+            </label>
+            <div class="relative">
+              <input id="reg-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Re-enter password" class="w-full h-11 pl-gutter-md pr-10 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" data-toggle-target="reg-confirm-password" aria-label="Show confirm password" aria-pressed="false" class="pwd-toggle absolute inset-y-0 right-0 px-3 flex items-center justify-center text-light-on-surface-variant hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="reg-confirm-error" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+              Passwords do not match.
+            </p>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="reg-terms" class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input id="reg-terms" name="terms" type="checkbox" required class="w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              I agree to the <a href="#terms" class="text-light-primary font-label hover:underline">Terms and Conditions</a> and acknowledge FundMatch&#39;s independent funding discovery disclaimer.
+            </span>
+          </label>
+          <p id="reg-terms-error" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+            You must accept the Terms and Conditions to continue.
+          </p>
+        </div>
+
+        <!-- Primary Action -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-11 inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-primary-container rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="label-lg">Create Account</span>
+        </button>
+
+      </form>
+
+      <!-- Secondary Navigation Link -->
+      <div class="mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Already have an account?
+        </span>
+        <a href="../fundmatch-login/FundMatchLogin.html" class="font-label text-label-lg text-light-primary hover:underline">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Minimal Institutional Footer -->
+  <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-md">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        Independent AI-powered funding discovery platform for Indian startups. Not an official Government of India portal.
+      </p>
+      <span class="font-mono text-label-sm text-light-on-surface-variant shrink-0" data-design-text-token="label-sm">
+        © 2026 FundMatch
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.pwd-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-target');
+          var input = document.getElementById(targetId);
+          if (!input) return;
+          var isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(isHidden));
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      var form = document.getElementById('register-form');
+      var nameInput = document.getElementById('reg-fullname');
+      var emailInput = document.getElementById('reg-email');
+      var pwdInput = document.getElementById('reg-password');
+      var confirmInput = document.getElementById('reg-confirm-password');
+      var termsInput = document.getElementById('reg-terms');
+
+      var nameErr = document.getElementById('reg-fullname-error');
+      var emailErr = document.getElementById('reg-email-error');
+      var pwdErr = document.getElementById('reg-password-error');
+      var confirmErr = document.getElementById('reg-confirm-error');
+      var termsErr = document.getElementById('reg-terms-error');
+      var banner = document.getElementById('register-error-banner');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nameOk = nameInput.value.trim().length > 1;
+          var emailOk = emailInput.value.trim().indexOf('@') > 0;
+          var pwdOk = pwdInput.value.length >= 8;
+          var confirmOk = confirmInput.value === pwdInput.value && pwdOk;
+          var termsOk = termsInput.checked;
+
+          nameErr.classList.toggle('hidden', nameOk);
+          emailErr.classList.toggle('hidden', emailOk);
+          pwdErr.classList.toggle('hidden', pwdOk);
+          confirmErr.classList.toggle('hidden', confirmOk);
+          termsErr.classList.toggle('hidden', termsOk);
+          banner.classList.toggle('hidden', nameOk && emailOk && pwdOk && confirmOk && termsOk);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funding Opportunities — FundMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314D',
+        'light-on-primary-container': '#ECF1FF',
+        'light-secondary': '#364764',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ECF1FF',
+        'light-on-secondary-container': '#1F314D',
+        'light-tertiary': '#613F20',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE2',
+        'light-on-tertiary-container': '#47290C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E2E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#EFF0F9',
+        'light-surface-container-high': '#E4E2E5',
+        'light-surface-container-highest': '#DBD9DC',
+        'light-on-surface': '#0B1F3A',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#0B1F3A',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B5C7EA',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#1F314D',
+        'dark-primary-container': '#0B1F3A',
+        'dark-on-primary-container': '#ECF1FF',
+        'dark-secondary': '#C0C6D6',
+        'dark-on-secondary': '#2A313C',
+        'dark-secondary-container': '#414754',
+        'dark-on-secondary-container': '#DCE2F2',
+        'dark-tertiary': '#EEBD94',
+        'dark-on-tertiary': '#47290C',
+        'dark-tertiary-container': '#321800',
+        'dark-on-tertiary-container': '#FFDCC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1F3A',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#0B1F3A',
+        'dark-surface-dim': '#071C36',
+        'dark-surface-bright': '#1F314D',
+        'dark-surface-container-lowest': '#071C36',
+        'dark-surface-container-low': '#122744',
+        'dark-surface-container': '#1F314D',
+        'dark-surface-container-high': '#2A3D5C',
+        'dark-surface-container-highest': '#364764',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#364764',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#0B1F3A',
+        'dark-inverse-primary': '#0B1F3A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- DESKTOP INSTITUTIONAL SIDEBAR (Shell Parity with Dashboard) -->
+  <aside class="hidden lg:flex lg:flex-col lg:justify-between w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <!-- Brand Header -->
+      <div class="h-16 px-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-md">
+        <a href="../fundmatch-homepage/FundMatchHomepage.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="2" fill="#0B1F3A"></rect>
+            <path d="M9 8H23V11.5H12.5V14.5H20.5V18H12.5V24H9V8Z" fill="#FFFFFF"></path>
+            <rect x="17" y="20.5" width="6" height="3.5" fill="#B5C7EA"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-display text-title-md text-light-on-surface leading-none tracking-tight" data-design-text-token="title-md">FundMatch</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant leading-none mt-1" data-design-text-token="label-sm">WORKSPACE</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Primary Sidebar Navigation -->
+      <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-1">
+        <a href="../fundmatch-dashboard/FundMatchDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#funding-opportunities" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="label-lg">Funding Opportunities</span>
+        </a>
+        <a href="../fundmatch-ai-matching/FundMatchAIMatching.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">AI Matching</span>
+        </a>
+        <a href="../fundmatch-proposals/FundMatchMyProposals.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          <span data-design-text-token="label-lg">Proposals</span>
+        </a>
+        <a href="../fundmatch-deadlines/FundMatchDeadlines.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+          <span data-design-text-token="label-lg">Deadlines</span>
+        </a>
+        <a href="../fundmatch-onboarding/FundMatchStartupProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+          <span data-design-text-token="label-lg">Startup Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Account & Settings -->
+    <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-1">
+      <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-lg">Settings</span>
+      </a>
+      <a href="../fundmatch-login/FundMatchLogin.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE COLUMN -->
+  <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BAR -->
+    <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <!-- Mobile Menu Button -->
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open workspace navigation" aria-expanded="false" aria-controls="mobile-sidebar-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Mobile Brand Mark -->
+          <a href="../fundmatch-homepage/FundMatchHomepage.html" class="lg:hidden flex items-center gap-gutter-sm">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="32" height="32" rx="2" fill="#0B1F3A"></rect>
+              <path d="M9 8H23V11.5H12.5V14.5H20.5V18H12.5V24H9V8Z" fill="#FFFFFF"></path>
+              <rect x="17" y="20.5" width="6" height="3.5" fill="#B5C7EA"></rect>
+            </svg>
+            <span class="font-display text-title-md text-light-on-surface" data-design-text-token="title-md">FundMatch</span>
+          </a>
+
+          <span class="hidden lg:inline font-mono text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">
+            Discover. Qualify. Secure Funding.
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="hidden sm:flex items-center gap-gutter-sm text-right">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">VayuGrid Energy Pvt. Ltd.</span>
+            <span class="font-mono text-label-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">ACTIVE PROFILE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-sidebar-drawer" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-md">
+        <nav aria-label="Mobile Workspace Navigation" class="flex flex-col gap-1">
+          <a href="../fundmatch-dashboard/FundMatchDashboard.html" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Dashboard</a>
+          <a href="#funding-opportunities" class="px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">Funding Opportunities</a>
+          <a href="../fundmatch-ai-matching/FundMatchAIMatching.html" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">AI Matching</a>
+          <a href="../fundmatch-proposals/FundMatchMyProposals.html" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Proposals</a>
+          <a href="../fundmatch-deadlines/FundMatchDeadlines.html" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Deadlines</a>
+          <a href="../fundmatch-onboarding/FundMatchStartupProfile.html" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Startup Profile</a>
+          <a href="#settings" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Settings</a>
+          <a href="../fundmatch-login/FundMatchLogin.html" class="px-gutter-md py-2 rounded-sm text-light-error hover:bg-light-surface-container-low font-label text-label-lg">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="funding-opportunities" class="flex-1 px-gutter-lg md:px-page-margin py-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+      <!-- PAGE HEADER -->
+      <section aria-labelledby="page-title" class="flex flex-col gap-gutter-xs pb-gutter-lg border-b border-light-outline-variant">
+        <span class="font-mono text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">
+          Central &amp; State Directory
+        </span>
+        <h1 id="page-title" class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Funding Opportunities
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+          Explore government grants, startup funding programmes and financial assistance schemes designed to support Indian startups.
+        </p>
+      </section>
+
+      <!-- SEARCH & FILTER SECTION -->
+      <section aria-label="Search and filter funding opportunities" class="bg-light-surface border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Search Input Row -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="scheme-search" class="font-label text-label-md uppercase tracking-wider text-light-on-surface" data-design-text-token="label-md">
+            Search Schemes
+          </label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="scheme-search" type="search" placeholder="Search funding schemes, departments or keywords..." class="w-full h-11 pl-11 pr-gutter-md rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <!-- 6-Column Filter Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-industry" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Industry</label>
+            <select id="filter-industry" class="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">All Industries</option>
+              <option value="cleantech">CleanTech &amp; Energy</option>
+              <option value="biotech">Biotech &amp; MedTech</option>
+              <option value="deeptech">Deep-Tech &amp; ICT</option>
+              <option value="sector-agnostic">Sector Agnostic</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-stage" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Startup Stage</label>
+            <select id="filter-stage" class="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">All Stages</option>
+              <option value="idea">Idea / Proof of Concept</option>
+              <option value="prototype">Prototype Stage</option>
+              <option value="mvp">MVP / Pilot</option>
+              <option value="revenue">Early Revenue / Growth</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-type" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Funding Type</label>
+            <select id="filter-type" class="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">All Types</option>
+              <option value="grant">Non-Dilutive Grant</option>
+              <option value="seed">Seed / Convertible Debt</option>
+              <option value="credit">Credit Guarantee</option>
+              <option value="equity">Matching Equity</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-amount" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Funding Amount</label>
+            <select id="filter-amount" class="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Any Amount</option>
+              <option value="under-25">Up to ₹25 Lakhs</option>
+              <option value="25-100">₹25 Lakhs – ₹1 Crore</option>
+              <option value="above-100">Above ₹1 Crore</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-state" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">State</label>
+            <select id="filter-state" class="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Pan-India &amp; States</option>
+              <option value="central">Central (Pan-India)</option>
+              <option value="maharashtra">Maharashtra</option>
+              <option value="karnataka">Karnataka</option>
+              <option value="delhi">Delhi NCR</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-eligibility" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Eligibility</label>
+            <select id="filter-eligibility" class="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">All Eligibility</option>
+              <option value="eligible">Eligible</option>
+              <option value="partial">Partial Match</option>
+              <option value="review">Review Criteria</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Actions -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-clear-filters" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center bg-light-surface text-light-primary border border-light-primary hover:bg-light-surface-container-low px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Clear Filters</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-apply-filters" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Apply Filters</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- OPPORTUNITIES LISTING SECTION -->
+      <section aria-labelledby="results-count" class="flex flex-col gap-gutter-md">
+
+        <!-- Results Toolbar: Total Count & Sorting -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h2 id="results-count" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+              Showing 6 of 24 Funding Opportunities
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="sort-schemes" class="font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Sort by:</label>
+            <select id="sort-schemes" class="h-9 pl-3 pr-8 rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="deadline">Application Deadline (Soonest)</option>
+              <option value="amount-desc">Funding Amount (High to Low)</option>
+              <option value="eligibility">Eligibility Match</option>
+              <option value="name">Scheme Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading State (Hidden by default; shown briefly on Apply Filters) -->
+        <div id="loading-state" class="hidden bg-light-surface border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-md" aria-live="polite">
+          <div class="flex items-center gap-gutter-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Retrieving matching government schemes...</span>
+          </div>
+          <div class="divide-y divide-light-outline-variant border-t border-light-outline-variant">
+            <div class="py-gutter-md h-12 bg-light-surface-container-low"></div>
+            <div class="py-gutter-md h-12 bg-light-surface-container-low mt-2"></div>
+            <div class="py-gutter-md h-12 bg-light-surface-container-low mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Empty Search Results State (Hidden unless 0 matches) -->
+        <div id="empty-state" class="hidden bg-light-surface border border-light-outline-variant rounded-sm p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No Matching Funding Schemes Found</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              No government funding opportunities match your current search query or filter criteria. Adjust your selections or reset filters to view all indexed schemes.
+            </p>
+          </div>
+          <button id="btn-reset-empty" type="button" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Clear All Filters</span>
+          </button>
+        </div>
+
+        <!-- DESKTOP LISTING TABLE -->
+        <div id="desktop-table-wrap" class="hidden md:block w-full overflow-x-auto border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm bg-light-surface">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+                    <span data-design-text-token="label-sm">Scheme Name</span>
+                  </th>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+                    <span data-design-text-token="label-sm">Government Dept.</span>
+                  </th>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+                    <span data-design-text-token="label-sm">Funding Type</span>
+                  </th>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface text-right">
+                    <span data-design-text-token="label-sm">Amount</span>
+                  </th>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+                    <span data-design-text-token="label-sm">Deadline</span>
+                  </th>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+                    <span data-design-text-token="label-sm">Eligibility</span>
+                  </th>
+                  <th scope="col" class="px-3 py-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-surface text-right">
+                    <span data-design-text-token="label-sm">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="opportunities-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Row 1 -->
+                <tr class="opp-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-industry="sector-agnostic" data-stage="prototype" data-type="seed" data-amount="25-100" data-state="central" data-eligibility="eligible" data-keywords="startup india seed fund sisfs dpiit grant">
+                  <td class="px-3 py-gutter-md max-w-[230px]">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Startup India Seed Fund Scheme (SISFS)</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty" data-design-text-token="body-sm">
+                      Proof of concept, prototype development, and market entry via approved incubators.
+                    </p>
+                  </td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface max-w-[140px]" data-design-text-token="body-sm">DPIIT · Ministry of Commerce &amp; Industry</td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Seed / Convertible Debt</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums text-right whitespace-nowrap" data-design-text-token="body-sm">Up to ₹50L</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">31 Dec 2026</td>
+                  <td class="px-3 py-gutter-md whitespace-nowrap">
+                    <span class="inline-block font-mono text-label-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">ELIGIBLE</span>
+                  </td>
+                  <td class="px-3 py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="#details-sisfs" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">View Details</a>
+                      <button type="button" aria-label="Save Startup India Seed Fund Scheme" aria-pressed="true" class="save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-primary bg-light-secondary-container text-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="opp-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-industry="cleantech" data-stage="prototype" data-type="grant" data-amount="under-25" data-state="central" data-eligibility="eligible" data-keywords="nidhi prayas dst hardware prototype grant">
+                  <td class="px-3 py-gutter-md max-w-[230px]">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">NIDHI-PRAYAS Prototype Grant</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty" data-design-text-token="body-sm">
+                      Non-dilutive prototype development support for physical hardware and clean-technology innovators.
+                    </p>
+                  </td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface max-w-[140px]" data-design-text-token="body-sm">DST · Dept. of Science &amp; Technology</td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-Dilutive Grant</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums text-right whitespace-nowrap" data-design-text-token="body-sm">Up to ₹10L</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">15 Jan 2027</td>
+                  <td class="px-3 py-gutter-md whitespace-nowrap">
+                    <span class="inline-block font-mono text-label-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">ELIGIBLE</span>
+                  </td>
+                  <td class="px-3 py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="#details-prayas" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">View Details</a>
+                      <button type="button" aria-label="Save NIDHI-PRAYAS Prototype Grant" aria-pressed="true" class="save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-primary bg-light-secondary-container text-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="opp-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-industry="deeptech" data-stage="idea" data-type="grant" data-amount="under-25" data-state="central" data-eligibility="partial" data-keywords="tide 2.0 meity electronics it iot robotics">
+                  <td class="px-3 py-gutter-md max-w-[230px]">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">TIDE 2.0 Entrepreneurship Support</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty" data-design-text-token="body-sm">
+                      Entrepreneur-in-Residence and seed grant support for emerging ICT, IoT, and energy-grid software.
+                    </p>
+                  </td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface max-w-[140px]" data-design-text-token="body-sm">MeitY · Ministry of Electronics &amp; IT</td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-Dilutive Grant</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums text-right whitespace-nowrap" data-design-text-token="body-sm">Up to ₹7L</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">28 Jan 2027</td>
+                  <td class="px-3 py-gutter-md whitespace-nowrap">
+                    <span class="inline-block font-mono text-label-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">PARTIAL MATCH</span>
+                  </td>
+                  <td class="px-3 py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="#details-tide" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">View Details</a>
+                      <button type="button" aria-label="Save TIDE 2.0" aria-pressed="false" class="save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="opp-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-industry="cleantech" data-stage="mvp" data-type="grant" data-amount="under-25" data-state="maharashtra" data-eligibility="eligible" data-keywords="maharashtra state innovation society msins cleantech">
+                  <td class="px-3 py-gutter-md max-w-[230px]">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Maharashtra State Innovation Society (MSInS)</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty" data-design-text-token="body-sm">
+                      State innovation pilot grant supporting Maharashtra-registered startups deploying clean energy solutions.
+                    </p>
+                  </td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface max-w-[140px]" data-design-text-token="body-sm">Dept. of Skill &amp; Innovation · Maharashtra</td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-Dilutive Grant</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums text-right whitespace-nowrap" data-design-text-token="body-sm">Up to ₹25L</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">14 Feb 2027</td>
+                  <td class="px-3 py-gutter-md whitespace-nowrap">
+                    <span class="inline-block font-mono text-label-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">ELIGIBLE</span>
+                  </td>
+                  <td class="px-3 py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="#details-msins" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">View Details</a>
+                      <button type="button" aria-label="Save Maharashtra State Innovation Society" aria-pressed="false" class="save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="opp-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-industry="biotech" data-stage="prototype" data-type="grant" data-amount="25-100" data-state="central" data-eligibility="review" data-keywords="birac biotechnology ignition grant big dbt">
+                  <td class="px-3 py-gutter-md max-w-[230px]">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Biotechnology Ignition Grant (BIG)</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty" data-design-text-token="body-sm">
+                      Ignition funding for high-risk, high-impact proof-of-concept R&amp;D in biotech, bio-energy, and medtech.
+                    </p>
+                  </td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface max-w-[140px]" data-design-text-token="body-sm">BIRAC · Dept. of Biotechnology</td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-Dilutive Grant</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums text-right whitespace-nowrap" data-design-text-token="body-sm">Up to ₹50L</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">01 Mar 2027</td>
+                  <td class="px-3 py-gutter-md whitespace-nowrap">
+                    <span class="inline-block font-mono text-label-sm text-light-tertiary bg-light-tertiary-container px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">REVIEW CRITERIA</span>
+                  </td>
+                  <td class="px-3 py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="#details-big" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">View Details</a>
+                      <button type="button" aria-label="Save Biotechnology Ignition Grant" aria-pressed="false" class="save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr class="opp-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-industry="sector-agnostic" data-stage="revenue" data-type="credit" data-amount="above-100" data-state="central" data-eligibility="partial" data-keywords="credit guarantee scheme startups cgss ncgtc dpiit debt">
+                  <td class="px-3 py-gutter-md max-w-[230px]">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Credit Guarantee Scheme for Startups (CGSS)</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty" data-design-text-token="body-sm">
+                      Collateral-free credit guarantees for DPIIT-recognised startups raising working capital or term debt.
+                    </p>
+                  </td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface max-w-[140px]" data-design-text-token="body-sm">NCGTC · DPIIT</td>
+                  <td class="px-3 py-gutter-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Credit Guarantee</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums text-right whitespace-nowrap" data-design-text-token="body-sm">Up to ₹10Cr</td>
+                  <td class="px-3 py-gutter-md font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Year-Round</td>
+                  <td class="px-3 py-gutter-md whitespace-nowrap">
+                    <span class="inline-block font-mono text-label-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 rounded-sm" data-design-text-token="label-sm">PARTIAL MATCH</span>
+                  </td>
+                  <td class="px-3 py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="#details-cgss" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">View Details</a>
+                      <button type="button" aria-label="Save Credit Guarantee Scheme" aria-pressed="false" class="save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MOBILE-FRIENDLY ALTERNATIVE LISTING LAYOUT -->
+        <div id="mobile-list-wrap" class="md:hidden divide-y divide-light-outline-variant bg-light-surface border border-light-outline-variant border-t-2 border-t-light-primary rounded-sm">
+          <article class="p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Startup India Seed Fund Scheme (SISFS)</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">DPIIT · Ministry of Commerce &amp; Industry</p>
+              </div>
+              <span class="font-mono text-label-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-sm shrink-0">ELIGIBLE</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Financial assistance for proof of concept, prototype development, and market entry via approved incubators.
+            </p>
+            <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Funding Amount</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">Up to ₹50 Lakhs</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Deadline</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">31 Dec 2026</dd>
+              </div>
+            </dl>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="#details-sisfs" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md">View Details</a>
+              <button type="button" aria-label="Save SISFS" class="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-primary bg-light-secondary-container text-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+                <span>Saved</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">NIDHI-PRAYAS Prototype Grant</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">DST · Dept. of Science &amp; Technology</p>
+              </div>
+              <span class="font-mono text-label-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-sm shrink-0">ELIGIBLE</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Non-dilutive prototype development support for physical hardware and clean-technology innovators.
+            </p>
+            <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Funding Amount</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">Up to ₹10 Lakhs</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Deadline</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">15 Jan 2027</dd>
+              </div>
+            </dl>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="#details-prayas" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md">View Details</a>
+              <button type="button" aria-label="Save NIDHI-PRAYAS" class="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-primary bg-light-secondary-container text-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+                <span>Saved</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- PAGINATION CONTROLS -->
+        <nav aria-label="Pagination" class="bg-light-surface border border-light-outline-variant rounded-sm px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            Page 1 of 4 · 24 total schemes
+          </span>
+
+          <div class="flex items-center gap-1">
+            <button type="button" disabled class="px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant cursor-not-allowed font-label text-label-md">
+              Previous
+            </button>
+            <button type="button" aria-current="page" class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary font-mono text-label-md tabular-nums">
+              1
+            </button>
+            <button type="button" class="w-9 h-9 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-mono text-label-md tabular-nums">
+              2
+            </button>
+            <button type="button" class="w-9 h-9 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-mono text-label-md tabular-nums">
+              3
+            </button>
+            <button type="button" class="w-9 h-9 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-mono text-label-md tabular-nums">
+              4
+            </button>
+            <button type="button" class="px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container-low font-label text-label-md">
+              Next
+            </button>
+          </div>
+        </nav>
+
+      </section>
+
+    </main>
+
+    <!-- INSTITUTIONAL FOOTER (Shell Parity with Dashboard) -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-lg mt-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../fundmatch-dashboard/FundMatchDashboard.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Dashboard</a>
+            <a href="#funding-opportunities" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Funding Opportunities</a>
+            <a href="../fundmatch-ai-matching/FundMatchAIMatching.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">AI Matching</a>
+            <a href="../fundmatch-proposals/FundMatchMyProposals.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Proposals</a>
+            <a href="../fundmatch-deadlines/FundMatchDeadlines.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Deadlines</a>
+          </nav>
+          <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">© 2026 FundMatch Technologies Pvt. Ltd.</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Disclaimer: FundMatch is an independent AI-powered discovery and proposal-preparation platform for Indian startups. It is not affiliated with, endorsed by, or an official portal of the Government of India or any central or state ministry.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-sidebar-toggle');
+      var drawer = document.getElementById('mobile-sidebar-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      document.querySelectorAll('.save-opp-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isSaved = btn.getAttribute('aria-pressed') === 'true';
+          var next = !isSaved;
+          btn.setAttribute('aria-pressed', String(next));
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = next ? 'bookmark' : 'bookmark_border';
+          btn.className = next
+            ? 'save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-primary bg-light-secondary-container text-light-primary transition-colors duration-state-change'
+            : 'save-opp-btn inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change';
+        });
+      });
+
+      var searchInput = document.getElementById('scheme-search');
+      var fIndustry = document.getElementById('filter-industry');
+      var fStage = document.getElementById('filter-stage');
+      var fType = document.getElementById('filter-type');
+      var fAmount = document.getElementById('filter-amount');
+      var fState = document.getElementById('filter-state');
+      var fElig = document.getElementById('filter-eligibility');
+      var rows = document.querySelectorAll('.opp-row');
+      var countEl = document.getElementById('results-count');
+      var loadingEl = document.getElementById('loading-state');
+      var emptyEl = document.getElementById('empty-state');
+      var tableWrap = document.getElementById('desktop-table-wrap');
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var visible = 0;
+        rows.forEach(function (row) {
+          var matchQ = !q || row.getAttribute('data-keywords').indexOf(q) !== -1 || row.textContent.toLowerCase().indexOf(q) !== -1;
+          var matchInd = fIndustry.value === 'all' || row.getAttribute('data-industry') === fIndustry.value;
+          var matchStage = fStage.value === 'all' || row.getAttribute('data-stage') === fStage.value;
+          var matchType = fType.value === 'all' || row.getAttribute('data-type') === fType.value;
+          var matchAmt = fAmount.value === 'all' || row.getAttribute('data-amount') === fAmount.value;
+          var matchState = fState.value === 'all' || row.getAttribute('data-state') === fState.value;
+          var matchElig = fElig.value === 'all' || row.getAttribute('data-eligibility') === fElig.value;
+          var show = matchQ && matchInd && matchStage && matchType && matchAmt && matchState && matchElig;
+          row.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        countEl.textContent = 'Showing ' + visible + ' of 24 Funding Opportunities';
+        emptyEl.classList.toggle('hidden', visible > 0);
+        if (tableWrap) tableWrap.classList.toggle('hidden', visible === 0);
+      }
+
+      function clearAll() {
+        searchInput.value = '';
+        fIndustry.value = 'all';
+        fStage.value = 'all';
+        fType.value = 'all';
+        fAmount.value = 'all';
+        fState.value = 'all';
+        fElig.value = 'all';
+        applyFilters();
+      }
+
+      document.getElementById('btn-apply-filters').addEventListener('click', function () {
+        loadingEl.classList.remove('hidden');
+        setTimeout(function () {
+          loadingEl.classList.add('hidden');
+          applyFilters();
+        }, 180);
+      });
+      document.getElementById('btn-clear-filters').addEventListener('click', clearAll);
+      document.getElementById('btn-reset-empty').addEventListener('click', clearAll);
+    })();
+  </script>
+
+
+</body></html>

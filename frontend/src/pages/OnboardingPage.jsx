@@ -20,6 +20,10 @@ export default function OnboardingPage() {
     city: '', state: '', funding_requirement_inr: '',
     business_description: '', team_size: '',
     incorporation_status: 'registered', dpiit_number: '',
+    // Optional MSME fields for CGTMSE and other MSME schemes
+    investment_in_plant_machinery_inr: '',
+    annual_turnover_inr: '',
+    udyam_registration_number: '',
   })
 
   const h = (e) => setForm({ ...form, [e.target.name]: e.target.value })
@@ -39,6 +43,10 @@ export default function OnboardingPage() {
         team_size: parseInt(form.team_size),
         incorporation_status: form.incorporation_status,
         dpiit_number: form.dpiit_number || null,
+        // Optional MSME fields
+        investment_in_plant_machinery_inr: form.investment_in_plant_machinery_inr ? parseInt(form.investment_in_plant_machinery_inr) : null,
+        annual_turnover_inr: form.annual_turnover_inr ? parseInt(form.annual_turnover_inr) : null,
+        udyam_registration_number: form.udyam_registration_number || null,
       }
       await api.createProfile(payload)
       navigate('/dashboard')
@@ -51,7 +59,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="page">
-      <div className="container" style={{ maxWidth: 640 }}>
+      <div className="container" style={{ maxWidth: 720 }}>
         <div style={{ marginBottom: '1.5rem' }}>
           <h1>Set Up Your Startup Profile</h1>
           <p style={{ color: 'var(--muted)' }}>This information is used to match you with relevant funding opportunities.</p>
@@ -122,6 +130,34 @@ export default function OnboardingPage() {
                 <input name="dpiit_number" className="form-control" value={form.dpiit_number} onChange={h}
                   placeholder="e.g. DIPP12345" />
               </div>
+            </div>
+
+            {/* Optional MSME Classification Section */}
+            <hr style={{ margin: '1.5rem 0', borderColor: 'var(--border)' }} />
+            <h3 style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>MSME Classification (Optional)</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: '1rem' }}>
+              Required for CGTMSE Credit Guarantee and other MSME-specific schemes.
+              Per MSME Act 2020: Micro ≤ ₹1Cr investment & ₹5Cr turnover; Small ≤ ₹10Cr & ₹50Cr.
+            </p>
+            <div className="grid-2">
+              <div className="form-group">
+                <label>Investment in Plant & Machinery / Equipment (₹)</label>
+                <input name="investment_in_plant_machinery_inr" type="number" className="form-control"
+                  value={form.investment_in_plant_machinery_inr} onChange={h} min={0}
+                  placeholder="e.g. 5000000" />
+              </div>
+              <div className="form-group">
+                <label>Annual Turnover (₹)</label>
+                <input name="annual_turnover_inr" type="number" className="form-control"
+                  value={form.annual_turnover_inr} onChange={h} min={0}
+                  placeholder="e.g. 20000000" />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>Udyam Registration Number</label>
+              <input name="udyam_registration_number" className="form-control"
+                value={form.udyam_registration_number} onChange={h}
+                placeholder="e.g. UDYAM-MH-12345678" />
             </div>
 
             <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }} disabled={loading}>
