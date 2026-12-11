@@ -39,7 +39,11 @@ export default function ProposalsPage() {
     setAnswer(null)
     try {
       const r = await api.askQuestion(question.trim())
-      setAnswer(r)
+      if (r.answer?.startsWith('Unable to generate answer:')) {
+        setAskError(r.answer.replace('Unable to generate answer:', '').trim())
+      } else {
+        setAnswer(r)
+      }
     } catch (err) {
       setAskError(err.message)
     } finally {
@@ -78,7 +82,7 @@ export default function ProposalsPage() {
         <div style={{ marginBottom: '2rem' }}>
           <h1>AI Proposal Assistant</h1>
           <p style={{ color: 'var(--muted)' }}>
-            Ask questions about funding schemes · Generate application drafts · Review with IBM Granite
+            Ask questions about funding schemes · Generate application drafts · Review with AI
           </p>
         </div>
 
@@ -87,7 +91,7 @@ export default function ProposalsPage() {
           <h2 style={{ marginBottom: '0.25rem' }}>Ask a Question</h2>
           <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: '1rem' }}>
             Your question is answered using Retrieval-Augmented Generation — relevant funding scheme
-            data is retrieved first, then IBM Granite generates a grounded answer with source references.
+            data is retrieved first, then the watsonx.ai model generates a grounded answer with source references.
           </p>
 
           <form onSubmit={handleAsk} style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -100,13 +104,13 @@ export default function ProposalsPage() {
               disabled={asking}
             />
             <button type="submit" className="btn btn-primary" disabled={asking || !question.trim()}>
-              {asking ? <><span className="spinner" style={{ width: 14, height: 14 }} /> Asking...</> : 'Ask Granite'}
+              {asking ? <><span className="spinner" style={{ width: 14, height: 14 }} /> Asking...</> : 'Ask AI'}
             </button>
           </form>
 
           <ErrorAlert message={askError} />
 
-          {asking && <Spinner message="Retrieving relevant schemes and querying IBM Granite..." />}
+          {asking && <Spinner message="Retrieving relevant schemes and querying the watsonx.ai model..." />}
 
           {answer && (
             <div style={{ marginTop: '1.25rem' }}>
@@ -166,7 +170,7 @@ export default function ProposalsPage() {
         <div className="card" style={{ marginBottom: '2rem' }}>
           <h2 style={{ marginBottom: '0.25rem' }}>Generate Application Draft</h2>
           <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: '1rem' }}>
-            IBM Granite will generate a customized draft using your startup profile and the scheme's
+            The watsonx.ai model will generate a customized draft using your startup profile and the scheme's
             requirements. <strong>Human review is required before use.</strong>
           </p>
 

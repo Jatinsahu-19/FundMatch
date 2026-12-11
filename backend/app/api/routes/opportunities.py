@@ -148,7 +148,7 @@ def search_opportunities(
     try:
         import chromadb
         chroma_client = chromadb.PersistentClient(
-            path=settings.chroma_persist_directory
+            path=settings.chroma_path
         )
         collection = chroma_client.get_collection("opportunities")
     except Exception as e:

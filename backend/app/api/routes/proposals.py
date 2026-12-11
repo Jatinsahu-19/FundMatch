@@ -36,6 +36,28 @@ class AskRequest(BaseModel):
     top_k: int = 3
 
 
+def _require_granite_configured():
+    """Return a 503 response detail when watsonx.ai env vars are missing.
+
+    Prevents the cryptic SDK error (``api_key value cannot be ''``) and
+    prevents saving proposals whose sections are all ``[ERROR: ...]``.
+    """
+    missing = []
+    if not settings.ibm_watsonx_api_key:
+        missing.append("IBM_WATSONX_API_KEY")
+    if not settings.ibm_watsonx_project_id:
+        missing.append("IBM_WATSONX_PROJECT_ID")
+    if missing:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "IBM watsonx.ai is not configured: set "
+                + ", ".join(missing)
+                + " in backend/.env and restart the backend."
+            ),
+        )
+
+
 # ── Endpoints ─────────────────────────────────────────────────────────────────
 
 @router.post("/ask")
@@ -55,11 +77,19 @@ def ask_funding_question(
     from app.services.retrieval_service import retrieve_relevant_opportunities, build_rag_context
     from app.services.granite_service import answer_with_rag
 
+    _require_granite_configured()
+
     # Retrieve relevant opportunities from ChromaDB
-    retrieved = retrieve_relevant_opportunities(
-        query_text=body.question,
-        top_k=body.top_k,
-    )
+    try:
+        retrieved = retrieve_relevant_opportunities(
+            query_text=body.question,
+            top_k=body.top_k,
+        )
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Knowledge base unavailable: {e}",
+        )
 
     if not retrieved:
         return {
@@ -88,11 +118,22 @@ def ask_funding_question(
     except Exception:
         pass
 
-    result = answer_with_rag(
-        question=body.question,
-        rag_context=rag_context,
-        startup_context=startup_context,
-    )
+    try:
+        result = answer_with_rag(
+            question=body.question,
+            rag_context=rag_context,
+            startup_context=startup_context,
+        )
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(e),
+        )
+    if result["answer"].startswith("Unable to generate answer:"):
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=result["answer"].removeprefix("Unable to generate answer: ").strip(),
+        )
 
     return {
         "question": body.question,
@@ -117,6 +158,8 @@ def generate_proposal(
     WARNING: AI-generated content requires human review before use.
     """
     from app.services.granite_service import generate_proposal_section
+
+    _require_granite_configured()
 
     user_id = current_user["_id"]
 
@@ -146,11 +189,19 @@ def generate_proposal(
     proposal_content = {}
     for section in sections:
         logger.info(f"  Generating: {section}")
-        proposal_content[section] = generate_proposal_section(
+        text = generate_proposal_section(
             section_name=section,
             opportunity=opportunity,
             startup_profile=startup,
         )
+        if text.startswith("[ERROR"):
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=text.removeprefix("[ERROR: Could not generate this section — ")
+                .removesuffix("]")
+                .strip(),
+            )
+        proposal_content[section] = text
 
     # Save to Cloudant
     app_id = f"app_{uuid.uuid4().hex}"

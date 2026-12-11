@@ -61,7 +61,7 @@ def _get_collection():
             if _collection is None:
                 import chromadb
                 from app.core.config import settings
-                _chroma_client = chromadb.PersistentClient(path=settings.chroma_persist_directory)
+                _chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
                 try:
                     col = _chroma_client.get_collection("opportunities")
                     if col.count() == 0:

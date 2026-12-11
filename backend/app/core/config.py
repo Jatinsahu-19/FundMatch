@@ -4,8 +4,15 @@ Reads all settings from environment variables using Pydantic BaseSettings.
 Phase 1: Config class defined. Values come from .env file.
 """
 import logging
+from pathlib import Path
+
 from pydantic_settings import BaseSettings
 from pydantic import Field
+
+# Load backend/.env relative to this file, not the process cwd — otherwise
+# starting uvicorn from the repo root silently misses all secrets.
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
+_ENV_FILE = _BACKEND_DIR / ".env"
 
 
 class Settings(BaseSettings):
@@ -38,13 +45,34 @@ class Settings(BaseSettings):
     app_env: str = Field(default="development", alias="APP_ENV")
     app_host: str = Field(default="0.0.0.0", alias="APP_HOST")
     app_port: int = Field(default=8000, alias="APP_PORT")
-    cors_origins: str = Field(default="http://localhost:5173", alias="CORS_ORIGINS")
+    cors_origins: str = Field(
+        default=(
+            "http://localhost:5173,http://127.0.0.1:5173,"
+            "http://localhost:5174,http://127.0.0.1:5174,"
+            "http://localhost:5175,http://127.0.0.1:5175"
+        ),
+        alias="CORS_ORIGINS",
+    )
 
     # ── ChromaDB ──────────────────────────────────────────────────
     chroma_persist_directory: str = Field(default="./chroma_db", alias="CHROMA_PERSIST_DIRECTORY")
 
     # ── Logging ───────────────────────────────────────────────────
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+
+    @property
+    def chroma_path(self) -> str:
+        """Absolute ChromaDB persist path.
+
+        A relative CHROMA_PERSIST_DIRECTORY (default ./chroma_db) is resolved
+        against the backend/ directory, NOT the process cwd. Previously it
+        resolved against cwd, so starting uvicorn from frontend/ pointed at
+        an empty store and RAG failed with "collection not found".
+        """
+        p = Path(self.chroma_persist_directory)
+        if not p.is_absolute():
+            p = _BACKEND_DIR / p
+        return str(p)
 
     @property
     def cors_origins_list(self) -> list[str]:
@@ -93,7 +121,7 @@ class Settings(BaseSettings):
         return f"{self.cloudant_db_prefix}_matching_results"
 
     class Config:
-        env_file = ".env"
+        env_file = str(_ENV_FILE)
         env_file_encoding = "utf-8"
         populate_by_name = True
 

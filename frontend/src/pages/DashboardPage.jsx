@@ -82,7 +82,7 @@ export default function DashboardPage() {
               <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✍️</div>
               <h3>Ask AI Assistant</h3>
               <p style={{ color: 'var(--muted)', fontSize: '0.85rem', marginTop: '0.3rem' }}>
-                Ask questions about funding schemes using RAG + IBM Granite
+                Ask questions about funding schemes using RAG + watsonx.ai
               </p>
             </div>
           </Link>
