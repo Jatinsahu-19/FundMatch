@@ -44,7 +44,7 @@ async function request(method, path, body = null) {
   } catch (err) {
     // Network failure, CORS error, DNS failure, etc.
     throw new NetworkError(
-      err.message || 'Network error — could not reach the server. Check your internet connection or the backend URL.'
+      'Could not reach the backend (Failed to fetch). Start the backend on http://127.0.0.1:8000, open the app at http://127.0.0.1:5173 (not localhost), then retry. Check http://127.0.0.1:8000/api/v1/health.'
     )
   }
 

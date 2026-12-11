@@ -4,8 +4,14 @@ Reads all settings from environment variables using Pydantic BaseSettings.
 Phase 1: Config class defined. Values come from .env file.
 """
 import logging
+from pathlib import Path
+
 from pydantic_settings import BaseSettings
 from pydantic import Field
+
+# Load backend/.env relative to this file, not the process cwd — otherwise
+# starting uvicorn from the repo root silently misses all secrets.
+_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
@@ -38,7 +44,14 @@ class Settings(BaseSettings):
     app_env: str = Field(default="development", alias="APP_ENV")
     app_host: str = Field(default="0.0.0.0", alias="APP_HOST")
     app_port: int = Field(default=8000, alias="APP_PORT")
-    cors_origins: str = Field(default="http://localhost:5173", alias="CORS_ORIGINS")
+    cors_origins: str = Field(
+        default=(
+            "http://localhost:5173,http://127.0.0.1:5173,"
+            "http://localhost:5174,http://127.0.0.1:5174,"
+            "http://localhost:5175,http://127.0.0.1:5175"
+        ),
+        alias="CORS_ORIGINS",
+    )
 
     # ── ChromaDB ──────────────────────────────────────────────────
     chroma_persist_directory: str = Field(default="./chroma_db", alias="CHROMA_PERSIST_DIRECTORY")
@@ -93,7 +106,7 @@ class Settings(BaseSettings):
         return f"{self.cloudant_db_prefix}_matching_results"
 
     class Config:
-        env_file = ".env"
+        env_file = str(_ENV_FILE)
         env_file_encoding = "utf-8"
         populate_by_name = True
 

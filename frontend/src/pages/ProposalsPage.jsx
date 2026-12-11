@@ -39,7 +39,11 @@ export default function ProposalsPage() {
     setAnswer(null)
     try {
       const r = await api.askQuestion(question.trim())
-      setAnswer(r)
+      if (r.answer?.startsWith('Unable to generate answer:')) {
+        setAskError(r.answer.replace('Unable to generate answer:', '').trim())
+      } else {
+        setAnswer(r)
+      }
     } catch (err) {
       setAskError(err.message)
     } finally {

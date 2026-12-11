@@ -16,10 +16,32 @@ logger = logging.getLogger(__name__)
 _wx_client = None
 
 
+def _require_configured():
+    """Fail fast with an actionable message when watsonx.ai env vars are missing.
+
+    Without this, the SDK raises the cryptic ``api_key value cannot be ''``
+    error deep inside the client constructor.
+    """
+    from app.core.config import settings
+
+    missing = []
+    if not settings.ibm_watsonx_api_key:
+        missing.append("IBM_WATSONX_API_KEY")
+    if not settings.ibm_watsonx_project_id:
+        missing.append("IBM_WATSONX_PROJECT_ID")
+    if missing:
+        raise RuntimeError(
+            "IBM watsonx.ai is not configured: set "
+            + ", ".join(missing)
+            + " in backend/.env and restart the backend."
+        )
+
+
 def _get_client():
     """Return a shared watsonx.ai APIClient, creating it if needed."""
     global _wx_client
     if _wx_client is None:
+        _require_configured()
         from ibm_watsonx_ai import APIClient, Credentials
         from app.core.config import settings
         credentials = Credentials(
@@ -178,6 +200,8 @@ ANSWER:"""
 
     except Exception as e:
         logger.error(f"Granite RAG answer failed: {e}")
+        if "is not configured" in str(e):
+            raise
         return {
             "answer": f"Unable to generate answer: {e}",
             "sources": [],
