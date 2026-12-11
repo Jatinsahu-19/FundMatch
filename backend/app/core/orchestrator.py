@@ -95,7 +95,7 @@ class AgentOrchestrator:
         Fetch and categorize all opportunities by deadline urgency.
         Does not require a startup profile.
         """
-        opportunities = self.discovery.discover()
+        opportunities = self.discovery.discover(include_expired=True)
         return self.deadline.categorize(opportunities)
 
     def _save_matching_results(

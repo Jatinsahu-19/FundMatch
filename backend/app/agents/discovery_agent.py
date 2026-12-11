@@ -23,6 +23,7 @@ class FundingDiscoveryAgent:
         domain: Optional[str] = None,
         stage: Optional[str] = None,
         location_state: Optional[str] = None,
+        include_expired: bool = False,
     ) -> list[dict]:
         """
         Return active, non-expired opportunities, optionally filtered.
@@ -47,8 +48,8 @@ class FundingDiscoveryAgent:
             if not doc.get("is_active", True):
                 continue
 
-            # Skip expired (non-rolling with past deadline)
-            if not doc.get("is_rolling") and doc.get("deadline"):
+            # Skip expired (non-rolling with past deadline) unless explicitly included
+            if not include_expired and not doc.get("is_rolling") and doc.get("deadline"):
                 try:
                     dl = date.fromisoformat(doc["deadline"])
                     if dl < today:

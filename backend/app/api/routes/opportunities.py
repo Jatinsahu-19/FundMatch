@@ -77,6 +77,7 @@ def get_deadlines():
     """
     Return opportunities sorted by upcoming deadline.
     Rolling opportunities (no fixed deadline) are listed separately.
+    Includes expired opportunities.
     """
     from datetime import date
     today = date.today()
@@ -84,37 +85,54 @@ def get_deadlines():
     all_docs = cloudant_service.get_all_documents(
         settings.cloudant_db_opportunities, limit=200
     )
+    # Include all active (don't filter out expired for deadline tracking)
     active = [d for d in all_docs if d.get("is_active", True)]
 
     with_deadline = []
     rolling = []
 
     for doc in active:
+        # Create full opportunity object with deadline info
+        opp = {k: v for k, v in doc.items() if k not in ("_rev",)}
+        
         if doc.get("is_rolling"):
-            rolling.append(doc)
+            opp["days_remaining"] = None
+            opp["is_expired"] = False
+            opp["deadline_status"] = "rolling"
+            rolling.append(opp)
         elif doc.get("deadline"):
             try:
                 dl = date.fromisoformat(doc["deadline"])
                 days_remaining = (dl - today).days
-                with_deadline.append({
-                    "opportunity_id": doc["_id"],
-                    "title": doc.get("title", ""),
-                    "deadline": doc["deadline"],
-                    "days_remaining": days_remaining,
-                    "is_expired": days_remaining < 0,
-                })
+                opp["days_remaining"] = days_remaining
+                opp["is_expired"] = days_remaining < 0
+                opp["deadline_status"] = "expired" if days_remaining < 0 else "active"
+                with_deadline.append(opp)
             except ValueError:
-                pass
+                opp["days_remaining"] = None
+                opp["is_expired"] = False
+                opp["deadline_status"] = "rolling"
+                rolling.append(opp)
+        else:
+            opp["days_remaining"] = None
+            opp["is_expired"] = False
+            opp["deadline_status"] = "rolling"
+            rolling.append(opp)
 
     # Sort by days_remaining ascending (soonest first)
-    with_deadline.sort(key=lambda x: x["days_remaining"])
+    with_deadline.sort(key=lambda x: x["days_remaining"] if x["days_remaining"] is not None else 999999)
 
     return {
-        "with_deadline": with_deadline,
-        "rolling": [
-            {"opportunity_id": d["_id"], "title": d.get("title", "")}
-            for d in rolling
-        ],
+        "opportunities": with_deadline + rolling,
+        "summary": {
+            "total": len(with_deadline) + len(rolling),
+            "expiring_soon": len([o for o in with_deadline if o["days_remaining"] is not None and 0 <= o["days_remaining"] <= 7]),
+            "upcoming": len([o for o in with_deadline if o["days_remaining"] is not None and 7 < o["days_remaining"] <= 30]),
+            "future": len([o for o in with_deadline if o["days_remaining"] is not None and o["days_remaining"] > 30]),
+            "rolling": len(rolling),
+            "expired": len([o for o in with_deadline if o["is_expired"]]),
+            "urgent": len([o for o in with_deadline if o["days_remaining"] is not None and 0 <= o["days_remaining"] <= 7]),
+        }
     }
 
 

@@ -29,7 +29,7 @@ class DeadlineMonitoringAgent:
 
         Returns:
             dict with keys: expired, expiring_soon, upcoming, future, rolling
-            Each value is a list of simplified opportunity dicts.
+            Each value is a list of full opportunity dicts with added deadline info.
         """
         today = reference_date or date.today()
 
@@ -40,38 +40,52 @@ class DeadlineMonitoringAgent:
         rolling = []
 
         for opp in opportunities:
-            summary = {
-                "opportunity_id": opp.get("_id", ""),
-                "title": opp.get("title", ""),
-                "organization": opp.get("organization", ""),
-                "application_url": opp.get("application_url", ""),
-            }
-
+            # Create a copy with added deadline info
+            base = dict(opp)
+            
             if opp.get("is_rolling"):
-                rolling.append({**summary, "note": "Rolling deadline — apply any time"})
+                base["days_remaining"] = None
+                base["deadline_status"] = "rolling"
+                base["deadline_note"] = "Rolling deadline — apply any time"
+                rolling.append(base)
                 continue
 
             deadline_str = opp.get("deadline")
             if not deadline_str:
-                rolling.append({**summary, "note": "No deadline specified"})
+                base["days_remaining"] = None
+                base["deadline_status"] = "rolling"
+                base["deadline_note"] = "No deadline specified"
+                rolling.append(base)
                 continue
 
             try:
                 dl = date.fromisoformat(deadline_str)
                 days_remaining = (dl - today).days
-                entry = {**summary, "deadline": deadline_str, "days_remaining": days_remaining}
+                base["days_remaining"] = days_remaining
+                base["deadline"] = deadline_str
 
                 if days_remaining < 0:
-                    expired.append({**entry, "note": f"Expired {abs(days_remaining)} days ago"})
+                    base["deadline_status"] = "expired"
+                    base["deadline_note"] = f"Expired {abs(days_remaining)} days ago"
+                    expired.append(base)
                 elif days_remaining <= EXPIRING_SOON_DAYS:
-                    expiring_soon.append({**entry, "note": f"Closing in {days_remaining} days — apply soon!"})
+                    base["deadline_status"] = "expiring_soon"
+                    base["deadline_note"] = f"Closing in {days_remaining} days — apply soon!"
+                    expiring_soon.append(base)
                 elif days_remaining <= UPCOMING_DAYS:
-                    upcoming.append({**entry, "note": f"Deadline in {days_remaining} days"})
+                    base["deadline_status"] = "upcoming"
+                    base["deadline_note"] = f"Deadline in {days_remaining} days"
+                    upcoming.append(base)
                 else:
-                    future.append({**entry, "note": f"Deadline in {days_remaining} days"})
+                    base["deadline_status"] = "future"
+                    base["deadline_note"] = f"Deadline in {days_remaining} days"
+                    future.append(base)
 
             except ValueError:
-                rolling.append({**summary, "note": "Invalid deadline format"})
+                base["days_remaining"] = None
+                base["deadline_status"] = "rolling"
+                base["deadline_note"] = "Invalid deadline format"
+                rolling.append(base)
 
         logger.info(
             f"DeadlineAgent: {len(rolling)} rolling, {len(expiring_soon)} expiring soon, "

@@ -27,8 +27,8 @@
       "Financial projections for 3 years",
       "Product or service demo or prototype details"
     ],
-    "deadline": null,
-    "is_rolling": true,
+    "deadline": "2026-12-20",
+    "is_rolling": false,
     "application_url": "https://seedfund.startupindia.gov.in",
     "official_source_url": "https://seedfund.startupindia.gov.in",
     "last_verified": "2026-12-09",
@@ -65,7 +65,7 @@
       "Team profiles",
       "Financial statements or projections"
     ],
-    "deadline": null,
+    "deadline": "2027-01-15",
     "is_rolling": false,
     "application_url": "https://aim.gov.in/anic.php",
     "official_source_url": "https://aim.gov.in/anic.php",
@@ -138,8 +138,8 @@
       "Team details",
       "No-objection certificate from institution if applicable"
     ],
-    "deadline": null,
-    "is_rolling": true,
+    "deadline": "2026-12-15",
+    "is_rolling": false,
     "application_url": "https://nidhi.dst.gov.in/prayas.php",
     "official_source_url": "https://nidhi.dst.gov.in",
     "last_verified": "2026-12-09",
@@ -216,14 +216,45 @@
       "Market feasibility study",
       "Details of matching funds"
     ],
-    "deadline": null,
-    "is_rolling": true,
+    "deadline": "2027-02-28",
+    "is_rolling": false,
     "application_url": "https://tdb.gov.in/funding-schemes/",
     "official_source_url": "https://tdb.gov.in",
     "last_verified": "2026-12-09",
     "verified_by": "Jatin Sahu",
     "is_active": true,
     "tags": ["tdb", "dst", "technology", "indigenous", "commercialization", "grant", "scaling"],
+    "created_at": "2026-12-09T00:00:00Z"
+  },
+  {
+    "_id": "opp_demo-expired-scheme",
+    "type": "funding_opportunity",
+    "title": "[DEMO] Expired Startup Grant Scheme — Example Only",
+    "organization": "Demo Ministry of Example",
+    "ministry": "Demo Ministry",
+    "funding_amount_min_inr": 1000000,
+    "funding_amount_max_inr": 10000000,
+    "funding_type": "grant",
+    "eligible_domains": ["all"],
+    "eligible_stages": ["idea", "validation", "early_stage"],
+    "eligible_locations": ["all_india"],
+    "eligibility_criteria": [
+      "DEMO RECORD: This is a simulated expired opportunity for UI testing only"
+    ],
+    "mandatory_conditions": [
+      "DEMO RECORD: Not a real funding scheme"
+    ],
+    "required_documents": [
+      "DEMO: Not applicable"
+    ],
+    "deadline": "2026-11-30",
+    "is_rolling": false,
+    "application_url": "https://example.gov.in/demo-expired",
+    "official_source_url": "https://example.gov.in/demo-expired",
+    "last_verified": "2026-12-09",
+    "verified_by": "FundMatch Demo",
+    "is_active": true,
+    "tags": ["demo", "expired", "test-data"],
     "created_at": "2026-12-09T00:00:00Z"
   }
 ]
