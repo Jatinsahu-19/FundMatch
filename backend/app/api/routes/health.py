@@ -98,7 +98,7 @@ def services_health():
     try:
         import chromadb
         chroma_client = chromadb.PersistentClient(
-            path=settings.chroma_persist_directory
+            path=settings.chroma_path
         )
         chroma_client.list_collections()
         results["chromadb"] = {"status": "ready"}

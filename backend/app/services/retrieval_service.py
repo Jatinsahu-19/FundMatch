@@ -19,10 +19,15 @@ def _get_collection():
     if _collection is None:
         import chromadb
         from app.core.config import settings
-        _chroma_client = chromadb.PersistentClient(path=settings.chroma_persist_directory)
+        _chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
         try:
             _collection = _chroma_client.get_collection("opportunities")
         except Exception:
+            # Reset cached client so a later call (e.g. after load_data.py
+            # populated the store) retries with a fresh client instead of
+            # being stuck on the empty store created by the failed attempt.
+            _chroma_client = None
+            _collection = None
             raise RuntimeError(
                 "ChromaDB 'opportunities' collection not found. "
                 "Run: python load_data.py"

@@ -8,7 +8,7 @@ Usage:
 
 Requirements:
     - IBM Cloudant credentials in .env (CLOUDANT_URL, CLOUDANT_API_KEY)
-    - ChromaDB will be created locally at ./chroma_db
+    - ChromaDB will be created locally at backend/chroma_db (absolute path via settings.chroma_path, independent of cwd)
     - IBM watsonx.ai credentials optional for local testing (will use sentence-transformers for embeddings)
 """
 import os
@@ -91,7 +91,7 @@ def load_into_chromadb(opportunities):
         import chromadb
         
         # Create/get the persistent client
-        chroma_client = chromadb.PersistentClient(path=settings.chroma_persist_directory)
+        chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
         
         # Delete existing collection if it exists (for clean reload)
         try:

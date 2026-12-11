@@ -11,7 +11,8 @@ from pydantic import Field
 
 # Load backend/.env relative to this file, not the process cwd — otherwise
 # starting uvicorn from the repo root silently misses all secrets.
-_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
+_ENV_FILE = _BACKEND_DIR / ".env"
 
 
 class Settings(BaseSettings):
@@ -58,6 +59,20 @@ class Settings(BaseSettings):
 
     # ── Logging ───────────────────────────────────────────────────
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+
+    @property
+    def chroma_path(self) -> str:
+        """Absolute ChromaDB persist path.
+
+        A relative CHROMA_PERSIST_DIRECTORY (default ./chroma_db) is resolved
+        against the backend/ directory, NOT the process cwd. Previously it
+        resolved against cwd, so starting uvicorn from frontend/ pointed at
+        an empty store and RAG failed with "collection not found".
+        """
+        p = Path(self.chroma_persist_directory)
+        if not p.is_absolute():
+            p = _BACKEND_DIR / p
+        return str(p)
 
     @property
     def cors_origins_list(self) -> list[str]:
