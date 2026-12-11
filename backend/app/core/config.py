@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     ibm_watsonx_api_key: str = Field(default="", alias="IBM_WATSONX_API_KEY")
     ibm_watsonx_project_id: str = Field(default="", alias="IBM_WATSONX_PROJECT_ID")
     ibm_watsonx_url: str = Field(default="https://eu-gb.ml.cloud.ibm.com", alias="IBM_WATSONX_URL")
-    ibm_granite_model_id: str = Field(default="ibm/granite-13b-instruct-v2", alias="IBM_GRANITE_MODEL_ID")
+    ibm_granite_model_id: str = Field(default="meta-llama/llama-3-3-70b-instruct", alias="IBM_GRANITE_MODEL_ID")
 
     # ── IBM Cloudant ──────────────────────────────────────────────
     cloudant_url: str = Field(default="", alias="CLOUDANT_URL")
