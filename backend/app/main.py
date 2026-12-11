@@ -40,6 +40,11 @@ async def lifespan(app: FastAPI):
         logger.error(f"Failed to initialize Cloudant databases: {e}")
         # Do not crash the server — health endpoint will report the error
 
+    # Build the RAG vector store in the background so the first question is fast
+    import threading
+    from app.services import retrieval_service
+    threading.Thread(target=retrieval_service.warm_up, daemon=True).start()
+
     logger.info("FundMatch backend ready.")
     yield
 
@@ -71,6 +76,13 @@ app.add_middleware(
 )
 
 # ── Exception Handlers ─────────────────────────────────────────────────────────
+
+
+@app.exception_handler(RuntimeError)
+async def runtime_error_handler(_: Request, exc: RuntimeError):
+    """Return a JSON 503 (with CORS headers) instead of a bare 500 for service setup errors."""
+    logger.error(f"Service error: {exc}")
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 
 
 @app.exception_handler(cloudant_service.ServiceUnavailable)
