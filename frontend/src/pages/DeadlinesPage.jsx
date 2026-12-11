@@ -102,7 +102,6 @@ export default function DeadlinesPage() {
           <p style={{ color: 'var(--muted)' }}>
             Monitor application windows for all verified funding schemes.
             Deadlines shown are as published — always check the official source.
-            <strong style={{ color: 'var(--danger)' }}> [DEMO] </strong>Some records are simulated for UI testing.
           </p>
         </div>
 
@@ -163,7 +162,7 @@ export default function DeadlinesPage() {
         <p style={{ marginTop: '2rem', fontSize: '0.8rem', color: 'var(--muted)', lineHeight: 1.6 }}>
           Deadline information is sourced from official government portals and was verified at the
           time of data collection. Always confirm current deadlines at the official source URL before
-          beginning an application. Records marked <strong>[DEMO]</strong> are simulated for UI testing only.
+          beginning an application.
         </p>
       </div>
     </div>
