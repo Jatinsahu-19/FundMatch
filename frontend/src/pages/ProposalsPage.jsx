@@ -76,6 +76,30 @@ export default function ProposalsPage() {
     }
   }
 
+  // Normalize Ask sources for display. Backend returns objects
+  // ({id, title, organization, url, score}) built from retrieved-document
+  // metadata; tolerate legacy bare URL strings and fall back to
+  // retrieved_opportunities so every retrieved document is shown and the
+  // header count always equals the number of rows rendered. URLs are only
+  // treated as links when they are real http(s) values from the backend —
+  // nothing is invented here.
+  const isValidUrl = (u) => typeof u === 'string' && /^https?:\/\//i.test(u)
+  const answerSources = (() => {
+    const raw = Array.isArray(answer?.sources) ? answer.sources : []
+    if (raw.length > 0) {
+      return raw.map((s) => (typeof s === 'string'
+        ? { id: null, title: null, organization: null, url: isValidUrl(s) ? s : null }
+        : { id: s.id || null, title: s.title || null, organization: s.organization || null, url: isValidUrl(s.url) ? s.url : null }))
+    }
+    const retrieved = Array.isArray(answer?.retrieved_opportunities) ? answer.retrieved_opportunities : []
+    return retrieved.map((r) => ({
+      id: r.id || null,
+      title: r.title || null,
+      organization: r.organization || null,
+      url: isValidUrl(r.url) ? r.url : null,
+    }))
+  })()
+
   return (
     <div className="page">
       <div className="container">
@@ -118,21 +142,24 @@ export default function ProposalsPage() {
                 <p style={{ lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{answer.answer}</p>
               </div>
 
-              {answer.sources?.length > 0 && (
+              {answerSources.length > 0 ? (
                 <div style={{ marginTop: '0.75rem' }}>
                   <div style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600, marginBottom: '0.4rem' }}>
-                    Sources used ({answer.sources.length})
+                    Sources used ({answerSources.length})
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                    {answer.sources.map((s, i) => (
-                      <div key={i} style={{
+                    {answerSources.map((s, i) => (
+                      <div key={s.id || s.url || i} style={{
                         fontSize: '0.83rem', padding: '0.5rem 0.75rem',
                         background: 'var(--bg)', border: '1px solid var(--border)',
                         borderRadius: 'var(--radius)', display: 'flex', justifyContent: 'space-between',
                         alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem'
                       }}>
-                        <span><strong>{s.title || s.id}</strong>{s.organization ? ` · ${s.organization}` : ''}</span>
-                        {s.url && (
+                        <span>
+                          <strong>{s.title || s.id || s.url || 'Untitled source'}</strong>
+                          {s.organization ? ` · ${s.organization}` : ''}
+                        </span>
+                        {isValidUrl(s.url) && (
                           <a href={s.url} target="_blank" rel="noreferrer"
                             style={{ color: 'var(--accent)', fontSize: '0.78rem' }}>
                             Official source ↗
@@ -142,6 +169,10 @@ export default function ProposalsPage() {
                     ))}
                   </div>
                 </div>
+              ) : (
+                <p style={{ marginTop: '0.75rem', fontSize: '0.82rem', color: 'var(--muted)' }}>
+                  No sources were retrieved for this answer.
+                </p>
               )}
 
               {answer.context_used && (

@@ -166,7 +166,10 @@ def answer_with_rag(
         startup_context: Optional startup profile summary for personalization.
 
     Returns:
-        dict with keys: answer (str), sources (list of source URLs).
+        dict with keys: answer (str),
+                        sources (list of {title, url} dicts parsed from the
+                        RAG context; url is None when no valid http(s) URL
+                        was present in the retrieved metadata).
     """
     startup_section = ""
     if startup_context:
@@ -188,13 +191,24 @@ ANSWER:"""
     try:
         response = generate_text(prompt, max_new_tokens=500, temperature=0.3)
 
-        # Extract source URLs from the rag_context metadata
+        # Extract structured sources from the rag_context. Context blocks
+        # look like: "[1] <title>" / "Source: <url>" / "Verified: <date>".
+        # Return objects ({title, url}), NOT bare URL strings — the frontend
+        # renders s.title/s.url. Never invent a URL: only keep http(s) values
+        # actually present in the retrieved metadata.
+        import re
+
         sources = []
+        current_title = None
         for line in rag_context.split("\n"):
-            if line.startswith("Source: ") and "http" in line:
-                url = line.replace("Source: ", "").strip()
-                if url not in sources:
-                    sources.append(url)
+            m = re.match(r"^\[\d+\]\s+(.*)$", line.strip())
+            if m:
+                current_title = m.group(1).strip()
+            elif line.startswith("Source: "):
+                raw_url = line.replace("Source: ", "").strip()
+                url = raw_url if raw_url.startswith(("http://", "https://")) else None
+                sources.append({"title": current_title, "url": url})
+                current_title = None
 
         return {"answer": response, "sources": sources}
 

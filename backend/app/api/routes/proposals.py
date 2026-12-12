@@ -58,6 +58,34 @@ def _require_granite_configured():
         )
 
 
+def _valid_source_url(value) -> str | None:
+    """Return value only when it is a real http(s) URL from retrieved metadata."""
+    if isinstance(value, str) and value.strip().startswith(("http://", "https://")):
+        return value.strip()
+    return None
+
+
+def _build_sources(retrieved: list[dict]) -> list[dict]:
+    """Build frontend source entries from retrieved ChromaDB documents.
+
+    One entry per retrieved document, using only stored metadata — titles,
+    organization, and source URL are never invented. ``url`` is None when
+    the document has no valid http(s) source URL, so the UI shows the
+    title instead of a link.
+    """
+    sources = []
+    for r in retrieved:
+        metadata = r.get("metadata") or {}
+        sources.append({
+            "id": r.get("opportunity_id"),
+            "title": r.get("title") or metadata.get("title") or r.get("opportunity_id"),
+            "organization": metadata.get("organization") or None,
+            "url": _valid_source_url(metadata.get("source_url")),
+            "score": r.get("score"),
+        })
+    return sources
+
+
 # ── Endpoints ─────────────────────────────────────────────────────────────────
 
 @router.post("/ask")
@@ -138,7 +166,9 @@ def ask_funding_question(
     return {
         "question": body.question,
         "answer": result["answer"],
-        "sources": result["sources"],
+        # Authoritative sources come from the retrieved documents' metadata,
+        # one per document, so the displayed count matches len(sources).
+        "sources": _build_sources(retrieved),
         "retrieved_opportunities": [
             {"id": r["opportunity_id"], "title": r["title"], "score": r["score"]}
             for r in retrieved
