@@ -1,12 +1,21 @@
 // FundMatch — API service layer
 // All calls go through this file so the base URL is in one place.
 //
-// In development, Vite proxies /api → http://localhost:8000 (see vite.config.js),
-// so BASE defaults to '/api/v1'. In production, set VITE_API_BASE_URL to the
-// Code Engine backend URL (e.g. https://fundwise-backend.xxx.codeengine.appdomain.cloud/api/v1)
-// via frontend/.env.production or your static host's env vars.
+// Development (`npm run dev`): frontend/.env sets VITE_API_BASE_URL=/api/v1
+// and Vite proxies /api → http://127.0.0.1:8000 (see vite.config.js), so the
+// local backend on localhost:8000 is used only in development.
+//
+// Production (`npm run build`): frontend/.env.production sets
+// VITE_API_BASE_URL=https://fundwise-ai-production.up.railway.app/api/v1
+// (Railway backend, /api/v1 prefix preserved). If no env var is set in a
+// production build, the Railway URL below is the default. A host-provided
+// VITE_API_BASE_URL always overrides both.
 
-const BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1'
+const BASE =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD
+    ? 'https://fundwise-ai-production.up.railway.app/api/v1'
+    : '/api/v1')
 
 class ApiError extends Error {
   constructor(message, status, detail) {
